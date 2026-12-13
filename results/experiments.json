@@ -1,0 +1,566 @@
+{
+  "accuracy_catalog": {
+    "rules": {
+      "top1": 0.9565217391304348,
+      "top3": 1.0
+    },
+    "ml": {
+      "top1": 0.9855072463768116,
+      "top3": 1.0
+    },
+    "hybrid": {
+      "top1": 0.9710144927536232,
+      "top3": 1.0
+    }
+  },
+  "rule_errors_catalog": [
+    {
+      "track": "Би Би Кинг - The Thrill Is Gone",
+      "truth": "blues",
+      "pred": "classic_rock"
+    },
+    {
+      "track": "Guns N' Roses - Sweet Child o' Mine",
+      "truth": "hard_rock",
+      "pred": "classic_rock"
+    },
+    {
+      "track": "Black Sabbath - Paranoid",
+      "truth": "heavy_metal",
+      "pred": "hard_rock"
+    }
+  ],
+  "accuracy_control": {
+    "rules": {
+      "top1": 1.0,
+      "top3": 1.0
+    },
+    "ml": {
+      "top1": 1.0,
+      "top3": 1.0
+    },
+    "hybrid": {
+      "top1": 1.0,
+      "top3": 1.0
+    }
+  },
+  "robustness": {
+    "0.0": {
+      "rules": {
+        "mean": 0.9705882352941176,
+        "std": 0.0
+      },
+      "ml": {
+        "mean": 0.9901960784313726,
+        "std": 0.0
+      },
+      "hybrid": {
+        "mean": 0.9803921568627451,
+        "std": 0.0
+      }
+    },
+    "0.2": {
+      "rules": {
+        "mean": 0.7049019607843138,
+        "std": 0.048714738230607235
+      },
+      "ml": {
+        "mean": 0.9450980392156862,
+        "std": 0.021118293361311786
+      },
+      "hybrid": {
+        "mean": 0.9426470588235294,
+        "std": 0.02131648520113617
+      }
+    },
+    "0.4": {
+      "rules": {
+        "mean": 0.42549019607843136,
+        "std": 0.04388829271686155
+      },
+      "ml": {
+        "mean": 0.8485294117647059,
+        "std": 0.036614070487063846
+      },
+      "hybrid": {
+        "mean": 0.8416666666666667,
+        "std": 0.033430510022799044
+      }
+    },
+    "0.6": {
+      "rules": {
+        "mean": 0.2107843137254902,
+        "std": 0.03459270345956343
+      },
+      "ml": {
+        "mean": 0.6446078431372549,
+        "std": 0.052875322149619014
+      },
+      "hybrid": {
+        "mean": 0.6504901960784314,
+        "std": 0.05372289603011327
+      }
+    }
+  },
+  "hybrid_corrections_q40": [
+    {
+      "track": "А. Вивальди - Времена года. Весна, ч. 1",
+      "truth": "baroque",
+      "rules": "none",
+      "ml": "baroque",
+      "hybrid": "baroque"
+    },
+    {
+      "track": "И. С. Бах - Ария (Сюита № 3)",
+      "truth": "baroque",
+      "rules": "none",
+      "ml": "baroque",
+      "hybrid": "baroque"
+    },
+    {
+      "track": "В. А. Моцарт - Турецкий марш (Соната № 11)",
+      "truth": "classicism",
+      "rules": "none",
+      "ml": "classicism",
+      "hybrid": "classicism"
+    },
+    {
+      "track": "Ф. Шопен - Ноктюрн ми-бемоль мажор, op. 9 № 2",
+      "truth": "romanticism",
+      "rules": "none",
+      "ml": "romanticism",
+      "hybrid": "romanticism"
+    },
+    {
+      "track": "П. И. Чайковский - Вальс цветов (балет «Щелкунчик»)",
+      "truth": "romanticism",
+      "rules": "none",
+      "ml": "romanticism",
+      "hybrid": "romanticism"
+    },
+    {
+      "track": "С. В. Рахманинов - Концерт для фортепиано № 2, ч. 1",
+      "truth": "romanticism",
+      "rules": "none",
+      "ml": "romanticism",
+      "hybrid": "romanticism"
+    },
+    {
+      "track": "Р. Вагнер - Полёт валькирий",
+      "truth": "romanticism",
+      "rules": "none",
+      "ml": "romanticism",
+      "hybrid": "romanticism"
+    },
+    {
+      "track": "А. Дворжак - Симфония № 9 «Из Нового света», финал",
+      "truth": "romanticism",
+      "rules": "none",
+      "ml": "romanticism",
+      "hybrid": "romanticism"
+    },
+    {
+      "track": "Бенни Гудмен - Sing, Sing, Sing",
+      "truth": "swing",
+      "rules": "none",
+      "ml": "swing",
+      "hybrid": "swing"
+    },
+    {
+      "track": "Телониус Монк - Straight No Chaser",
+      "truth": "bebop",
+      "rules": "none",
+      "ml": "bebop",
+      "hybrid": "bebop"
+    },
+    {
+      "track": "Майлз Дэвис - So What",
+      "truth": "cool_jazz",
+      "rules": "none",
+      "ml": "cool_jazz",
+      "hybrid": "cool_jazz"
+    },
+    {
+      "track": "Чет Бейкер - My Funny Valentine",
+      "truth": "cool_jazz",
+      "rules": "none",
+      "ml": "cool_jazz",
+      "hybrid": "cool_jazz"
+    },
+    {
+      "track": "Майлз Дэвис - Blue in Green",
+      "truth": "cool_jazz",
+      "rules": "none",
+      "ml": "cool_jazz",
+      "hybrid": "cool_jazz"
+    },
+    {
+      "track": "Роберт Джонсон - Cross Road Blues",
+      "truth": "blues",
+      "rules": "none",
+      "ml": "blues",
+      "hybrid": "blues"
+    },
+    {
+      "track": "The Beatles - Hey Jude",
+      "truth": "classic_rock",
+      "rules": "none",
+      "ml": "classic_rock",
+      "hybrid": "classic_rock"
+    },
+    {
+      "track": "Queen - Bohemian Rhapsody",
+      "truth": "classic_rock",
+      "rules": "none",
+      "ml": "classic_rock",
+      "hybrid": "classic_rock"
+    },
+    {
+      "track": "Guns N' Roses - Sweet Child o' Mine",
+      "truth": "hard_rock",
+      "rules": "none",
+      "ml": "hard_rock",
+      "hybrid": "hard_rock"
+    },
+    {
+      "track": "Metallica - Master of Puppets",
+      "truth": "heavy_metal",
+      "rules": "none",
+      "ml": "heavy_metal",
+      "hybrid": "heavy_metal"
+    },
+    {
+      "track": "Iron Maiden - The Trooper",
+      "truth": "heavy_metal",
+      "rules": "hard_rock",
+      "ml": "heavy_metal",
+      "hybrid": "heavy_metal"
+    },
+    {
+      "track": "Мадонна - Like a Prayer",
+      "truth": "pop",
+      "rules": "none",
+      "ml": "pop",
+      "hybrid": "pop"
+    },
+    {
+      "track": "ABBA - Dancing Queen",
+      "truth": "pop",
+      "rules": "none",
+      "ml": "pop",
+      "hybrid": "pop"
+    },
+    {
+      "track": "Тейлор Свифт - Shake It Off",
+      "truth": "pop",
+      "rules": "none",
+      "ml": "pop",
+      "hybrid": "pop"
+    },
+    {
+      "track": "Эд Ширан - Shape of You",
+      "truth": "pop",
+      "rules": "none",
+      "ml": "pop",
+      "hybrid": "pop"
+    },
+    {
+      "track": "Stardust - Music Sounds Better with You",
+      "truth": "house",
+      "rules": "none",
+      "ml": "house",
+      "hybrid": "house"
+    },
+    {
+      "track": "Underworld - Born Slippy .NUXX",
+      "truth": "techno",
+      "rules": "none",
+      "ml": "techno",
+      "hybrid": "techno"
+    },
+    {
+      "track": "Aphex Twin - #3 (Rhubarb)",
+      "truth": "ambient",
+      "rules": "none",
+      "ml": "ambient",
+      "hybrid": "ambient"
+    },
+    {
+      "track": "Pendulum - Tarantula",
+      "truth": "drum_and_bass",
+      "rules": "none",
+      "ml": "drum_and_bass",
+      "hybrid": "drum_and_bass"
+    },
+    {
+      "track": "П. И. Чайковский - Концерт для фортепиано № 1, ч. 1",
+      "truth": "romanticism",
+      "rules": "none",
+      "ml": "romanticism",
+      "hybrid": "romanticism"
+    },
+    {
+      "track": "Ф. Лист - Грёзы любви № 3",
+      "truth": "romanticism",
+      "rules": "none",
+      "ml": "romanticism",
+      "hybrid": "romanticism"
+    },
+    {
+      "track": "Гленн Миллер - Chattanooga Choo Choo",
+      "truth": "swing",
+      "rules": "none",
+      "ml": "swing",
+      "hybrid": "swing"
+    },
+    {
+      "track": "Арти Шоу - Begin the Beguine",
+      "truth": "swing",
+      "rules": "none",
+      "ml": "swing",
+      "hybrid": "swing"
+    },
+    {
+      "track": "Чарли Паркер - Donna Lee",
+      "truth": "bebop",
+      "rules": "none",
+      "ml": "bebop",
+      "hybrid": "bebop"
+    },
+    {
+      "track": "Диззи Гиллеспи - A Night in Tunisia",
+      "truth": "bebop",
+      "rules": "none",
+      "ml": "bebop",
+      "hybrid": "bebop"
+    },
+    {
+      "track": "Элмор Джеймс - Dust My Broom",
+      "truth": "blues",
+      "rules": "none",
+      "ml": "blues",
+      "hybrid": "blues"
+    },
+    {
+      "track": "The Doors - Light My Fire",
+      "truth": "classic_rock",
+      "rules": "none",
+      "ml": "classic_rock",
+      "hybrid": "classic_rock"
+    },
+    {
+      "track": "Megadeth - Symphony of Destruction",
+      "truth": "heavy_metal",
+      "rules": "none",
+      "ml": "classic_rock",
+      "hybrid": "heavy_metal"
+    },
+    {
+      "track": "Уитни Хьюстон - I Wanna Dance with Somebody",
+      "truth": "pop",
+      "rules": "none",
+      "ml": "pop",
+      "hybrid": "pop"
+    },
+    {
+      "track": "Бритни Спирс - ...Baby One More Time",
+      "truth": "pop",
+      "rules": "none",
+      "ml": "pop",
+      "hybrid": "pop"
+    },
+    {
+      "track": "Дуа Липа - Levitating",
+      "truth": "pop",
+      "rules": "none",
+      "ml": "pop",
+      "hybrid": "pop"
+    },
+    {
+      "track": "Daft Punk - One More Time",
+      "truth": "house",
+      "rules": "none",
+      "ml": "house",
+      "hybrid": "house"
+    },
+    {
+      "track": "Робин С - Show Me Love",
+      "truth": "house",
+      "rules": "none",
+      "ml": "house",
+      "hybrid": "house"
+    },
+    {
+      "track": "Plastikman - Spastik",
+      "truth": "techno",
+      "rules": "none",
+      "ml": "techno",
+      "hybrid": "techno"
+    },
+    {
+      "track": "Laurent Garnier - The Man with the Red Face",
+      "truth": "techno",
+      "rules": "none",
+      "ml": "techno",
+      "hybrid": "techno"
+    },
+    {
+      "track": "Global Communication - 14:31",
+      "truth": "ambient",
+      "rules": "none",
+      "ml": "ambient",
+      "hybrid": "ambient"
+    }
+  ],
+  "inference": {
+    "agreement": 1.0,
+    "rule_checks_mean": {
+      "backward_all": 102,
+      "forward_all": 113,
+      "backward_one": 9.117647058823529
+    },
+    "time_ms_mean": {
+      "backward_all": 0.8288558823622617,
+      "forward_all": 0.7624852940994862,
+      "backward_one": 0.13181862710089443
+    },
+    "time_ms_max": {
+      "backward_all": 2.6625000027706847,
+      "forward_all": 2.4458999978378415,
+      "backward_one": 0.34699999378062785
+    },
+    "total_rules": 113
+  },
+  "ml_models": {
+    "Дерево решений": {
+      "cv_accuracy": 0.8240624999999999,
+      "cv_accuracy_std": 0.035142011005347994,
+      "cv_f1": 0.8261445170371928,
+      "catalog": {
+        "accuracy": 0.9565217391304348,
+        "precision": 0.9614583333333333,
+        "recall": 0.9546130952380952,
+        "f1": 0.9522089022089022
+      },
+      "control": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    "Случайный лес": {
+      "cv_accuracy": 0.9734375,
+      "cv_accuracy_std": 0.005590169943749473,
+      "cv_f1": 0.9733845991733586,
+      "catalog": {
+        "accuracy": 0.9855072463768116,
+        "precision": 0.984375,
+        "recall": 0.9791666666666666,
+        "f1": 0.9785714285714286
+      },
+      "control": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    "Логистическая регрессия": {
+      "cv_accuracy": 0.943125,
+      "cv_accuracy_std": 0.00830333140974152,
+      "cv_f1": 0.9430209102092046,
+      "catalog": {
+        "accuracy": 0.9565217391304348,
+        "precision": 0.9640625,
+        "recall": 0.9510416666666667,
+        "f1": 0.9515873015873015
+      },
+      "control": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    "Наивный Байес (Бернулли)": {
+      "cv_accuracy": 0.9490624999999999,
+      "cv_accuracy_std": 0.007818747501998029,
+      "cv_f1": 0.9489781564909545,
+      "catalog": {
+        "accuracy": 0.9420289855072463,
+        "precision": 0.9484375,
+        "recall": 0.9354166666666667,
+        "f1": 0.9359623015873015
+      },
+      "control": {
+        "accuracy": 0.9696969696969697,
+        "precision": 0.9791666666666666,
+        "recall": 0.96875,
+        "f1": 0.9666666666666666
+      }
+    }
+  },
+  "feature_importance": [
+    [
+      "год",
+      0.08883887585718714
+    ],
+    [
+      "темп",
+      0.07672075431830189
+    ],
+    [
+      "энергия",
+      0.06958338741470242
+    ],
+    [
+      "акустичность",
+      0.051991826501570235
+    ],
+    [
+      "драм-машина",
+      0.031116748922693126
+    ],
+    [
+      "длительность",
+      0.029689719325929082
+    ],
+    [
+      "бочка на каждую долю",
+      0.026884417982929922
+    ],
+    [
+      "медная духовая группа",
+      0.02649124624825044
+    ],
+    [
+      "брейкбит",
+      0.025522634873605173
+    ],
+    [
+      "речитатив",
+      0.024819346938374846
+    ],
+    [
+      "электрогитара с перегрузом",
+      0.02447136228197231
+    ],
+    [
+      "куплетно-припевная форма",
+      0.02253335961624681
+    ],
+    [
+      "ударная установка",
+      0.02161601357140249
+    ],
+    [
+      "блюзовые ноты",
+      0.021501935579319172
+    ],
+    [
+      "рэп-читка",
+      0.020557188594126592
+    ]
+  ]
+}

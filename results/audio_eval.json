@@ -1,0 +1,134 @@
+{
+  "rows": [
+    {
+      "file": "techno_132_minor.wav",
+      "bpm_true": 132,
+      "bpm_est": 66.3,
+      "tempo_acc1": false,
+      "tempo_acc2": true,
+      "key_true": "ля минор",
+      "key_est": "ля минор",
+      "key_ok": true,
+      "traits_true": [
+        "four_on_floor"
+      ],
+      "traits_est": [
+        "four_on_floor",
+        "sub_bass"
+      ],
+      "energy": 0.62,
+      "expected_genre": "techno",
+      "rules_top": null,
+      "hybrid_top": "house",
+      "hybrid_top_fixed_tempo": "techno"
+    },
+    {
+      "file": "house_124_major.wav",
+      "bpm_true": 124,
+      "bpm_est": 83.4,
+      "tempo_acc1": false,
+      "tempo_acc2": false,
+      "key_true": "до мажор",
+      "key_est": "до мажор",
+      "key_ok": true,
+      "traits_true": [
+        "four_on_floor"
+      ],
+      "traits_est": [],
+      "energy": 0.47,
+      "expected_genre": "house",
+      "rules_top": null,
+      "hybrid_top": "ambient",
+      "hybrid_top_fixed_tempo": "house"
+    },
+    {
+      "file": "ambient_pads.wav",
+      "bpm_true": null,
+      "bpm_est": null,
+      "tempo_acc1": null,
+      "tempo_acc2": null,
+      "key_true": "до мажор",
+      "key_est": "до мажор",
+      "key_ok": true,
+      "traits_true": [
+        "drone",
+        "no_pulse",
+        "sustained_pads"
+      ],
+      "traits_est": [
+        "drone",
+        "no_pulse",
+        "sustained_pads"
+      ],
+      "energy": 0.23,
+      "expected_genre": "ambient",
+      "rules_top": "ambient",
+      "hybrid_top": "ambient",
+      "hybrid_top_fixed_tempo": "ambient"
+    },
+    {
+      "file": "dnb_174_breakbeat.wav",
+      "bpm_true": 174,
+      "bpm_est": 86.1,
+      "tempo_acc1": false,
+      "tempo_acc2": true,
+      "key_true": null,
+      "key_est": "ми минор",
+      "key_ok": null,
+      "traits_true": [
+        "sub_bass"
+      ],
+      "traits_est": [
+        "sub_bass"
+      ],
+      "energy": 0.65,
+      "expected_genre": "drum_and_bass",
+      "rules_top": null,
+      "hybrid_top": "drum_and_bass",
+      "hybrid_top_fixed_tempo": "drum_and_bass"
+    },
+    {
+      "file": "piano_100_dmajor.wav",
+      "bpm_true": 100,
+      "bpm_est": 99.4,
+      "tempo_acc1": true,
+      "tempo_acc2": true,
+      "key_true": "ре мажор",
+      "key_est": "ре мажор",
+      "key_ok": true,
+      "traits_true": [],
+      "traits_est": [],
+      "energy": 0.33,
+      "expected_genre": "classicism",
+      "rules_top": null,
+      "hybrid_top": "romanticism",
+      "hybrid_top_fixed_tempo": "romanticism"
+    },
+    {
+      "file": "piano_80_aminor.wav",
+      "bpm_true": 80,
+      "bpm_est": 161.5,
+      "tempo_acc1": false,
+      "tempo_acc2": true,
+      "key_true": "ля минор",
+      "key_est": "ля минор",
+      "key_ok": true,
+      "traits_true": [],
+      "traits_est": [],
+      "energy": 0.3,
+      "expected_genre": "romanticism",
+      "rules_top": null,
+      "hybrid_top": "classicism",
+      "hybrid_top_fixed_tempo": "romanticism"
+    }
+  ],
+  "summary": {
+    "tempo_acc1": 0.2,
+    "tempo_acc2": 0.8,
+    "key_acc": 1.0,
+    "traits_exact": 0.6666666666666666,
+    "hybrid_acc": 0.3333333333333333,
+    "rules_acc": 0.16666666666666666,
+    "hybrid_acc_fixed_tempo": 0.8333333333333334
+  }
+}
