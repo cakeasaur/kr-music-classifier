@@ -1,0 +1,215 @@
+{% extends 'base.html' %}
+{% block body %}
+<h1>Классификация произведения</h1>
+<p class="lead">Опишите произведение или выберите его из каталога: система определит жанр, эпоху,
+  темп, состав и настроение и объяснит, как пришла к ответу.</p>
+
+<div class="grid">
+<form method="post" id="caseform" class="card" enctype="multipart/form-data">
+  <h2>Описание произведения</h2>
+  <label class="f">Загрузить из каталога</label>
+  <select onchange="if(this.value) location='?track='+this.value+'&inference='+document.querySelector('[name=inference]:checked').value">
+    <option value="">- выбрать -</option>
+    {% for t in all_tracks %}
+      <option value="{{ t.id }}" {{ 'selected' if track and track.id == t.id }}>
+        {{ '' if t.id < 100 else '[контроль] ' }}{{ t.artist }} - {{ t.title }}</option>
+    {% endfor %}
+  </select>
+
+  <h3>Звуковой файл</h3>
+  <input type="file" name="audio" accept=".wav,.mp3,.flac,.ogg">
+  <p class="small muted">Из записи берутся темп, лад, энергия, длительность и часть приёмов.
+    Инструменты и год отметьте сами.</p>
+  {% if audio_error %}<p class="small" style="color: var(--bad)">{{ audio_error }}</p>{% endif %}
+
+  <h3>Числовые признаки</h3>
+  <div class="row">
+    <div><label class="f">Год создания</label><input type="number" name="year" value="{{ form.year if form.year is not none }}"></div>
+    <div><label class="f">Темп, уд/мин</label><input type="number" name="bpm" value="{{ form.bpm|int if form.bpm is not none }}"></div>
+    <div><label class="f">Лад</label>
+      <select name="mode">
+        <option value="">неизвестно</option>
+        <option value="major" {{ 'selected' if form.mode == 'major' }}>мажор</option>
+        <option value="minor" {{ 'selected' if form.mode == 'minor' }}>минор</option>
+      </select></div>
+  </div>
+  <div class="row">
+    <div><label class="f">Энергия (0-1)</label><input type="number" step="0.01" min="0" max="1" name="energy" value="{{ form.energy if form.energy is not none }}"></div>
+    <div><label class="f">Акустичность (0-1)</label><input type="number" step="0.01" min="0" max="1" name="acoustic" value="{{ form.acoustic if form.acoustic is not none }}"></div>
+    <div><label class="f">Длительность, с</label><input type="number" name="duration" value="{{ form.duration|int if form.duration is not none }}"></div>
+  </div>
+  <p class="small muted">Пустое поле - значение неизвестно (неполные данные допускаются).
+    Флажок «?» у инструмента или приёма - «не уверен»: признак войдёт с КУ 0,6.</p>
+
+  <h3>Инструменты</h3>
+  {% for gname, items in instr_groups %}
+  <details class="group" {{ 'open' if (items|map('first')|select('in', form.instr)|list) or not form.instr }}>
+    <summary>{{ gname }}</summary>
+    <div class="chips">
+    {% for code, label in items %}
+      <span class="chip"><label><input type="checkbox" name="instr" value="{{ code }}" {{ 'checked' if code in form.instr }}>{{ label }}</label><label class="u" title="не уверен: признак войдёт с КУ 0,6"><input type="checkbox" name="unsure" value="{{ code }}" {{ 'checked' if code in form.unsure }}>?</label></span>
+    {% endfor %}
+    </div>
+  </details>
+  {% endfor %}
+
+  <h3>Музыкальные приёмы</h3>
+  {% for gname, items in trait_groups %}
+  <details class="group" {{ 'open' if (items|map('first')|select('in', form.trait)|list) or not form.trait }}>
+    <summary>{{ gname }}</summary>
+    <div class="chips">
+    {% for code, label in items %}
+      <span class="chip"><label><input type="checkbox" name="trait" value="{{ code }}" {{ 'checked' if code in form.trait }}>{{ label }}</label><label class="u" title="не уверен: признак войдёт с КУ 0,6"><input type="checkbox" name="unsure" value="{{ code }}" {{ 'checked' if code in form.unsure }}>?</label></span>
+    {% endfor %}
+    </div>
+  </details>
+  {% endfor %}
+
+  <h3>Метод вывода</h3>
+  <div class="modes">
+    {% for k, v in modes.items() %}
+      <label><input type="radio" name="inference" value="{{ k }}" {{ 'checked' if mode == k }}> {{ v }}</label>
+    {% endfor %}
+  </div>
+  <button class="btn" type="submit">Классифицировать</button>
+</form>
+
+<div>
+{% if report %}
+  <div class="card">
+    <h2>Анализ звука</h2>
+    <table>
+      <tr><td class="muted small">Темп</td><td>{% if report.bpm %}{{ report.bpm }} уд/мин
+        {% for alt in report.bpm_alternatives %}<button class="btn ghost" type="button" style="padding:2px 8px; margin-left:6px"
+          onclick="document.querySelector('[name=bpm]').value='{{ alt|int }}'">{{ alt|int }}?</button>{% endfor %}
+        {% else %}пульс не выражен{% endif %}</td></tr>
+      <tr><td class="muted small">Тональность</td><td>{{ report.key }} <span class="small muted">(корреляция с профилем {{ '%.2f'|format(report.key_corr) }})</span></td></tr>
+      <tr><td class="muted small">Энергия</td><td>{{ report.energy }} <span class="small muted">(ударная часть {{ report.perc_share }}, атак в секунду {{ report.onset_rate }}, громкость {{ report.rms_db }} дБ)</span></td></tr>
+      <tr><td class="muted small">Пульсация</td><td>{{ report.pulse_clarity }} <span class="small muted">(бочка на долях: {{ report.kick_on_beats }}, суб-бас: {{ report.sub_bass_share }})</span></td></tr>
+      <tr><td class="muted small">Длительность</td><td>{{ report.duration|round(1) }} с</td></tr>
+      <tr><td class="muted small">Найденные приёмы</td><td>{% for t in report.traits %}{{ t }}{{ ', ' if not loop.last }}{% else %}нет{% endfor %}</td></tr>
+    </table>
+    <p class="small muted">Темп по записи часто ошибается вдвое - если так, нажмите вариант и классифицируйте снова (файл повторно не нужен).</p>
+  </div>
+{% endif %}
+{% if result %}
+  {% if result.best %}
+  <div class="card">
+    <div class="answer">
+      <div class="big">{{ gname(result.best) }}</div>
+      <div class="cf">КУ {{ '%.2f'|format(result.ranking[0][1]) }}</div>
+      {% if track %}
+        {% set ok = track.genre == result.best %}
+        <span class="tag {{ 'ok' if ok else 'bad' }}">эталон: {{ gname(track.genre) }}</span>
+      {% endif %}
+    </div>
+    <div class="path">Место в таксономии:
+      {% for code, name in result.path %}{% if not loop.first %} -> {% endif %}{% if loop.last %}<b>{{ name }}</b>{% else %}{{ name }}{% endif %}{% endfor %}
+    </div>
+    <p class="small muted">Метод: {{ result.mode_ru }} · проверено правил: {{ result.stats.R }} · время {{ '%.1f'|format(result.ms) }} мс</p>
+
+    <h3>Гипотезы о жанре</h3>
+    {% for g, cf in result.ranking[:6] %}
+      <div class="bar"><span>{{ gname(g) }}</span><div class="track"><div class="fill" style="width:{{ (cf*100)|round }}%"></div></div><span class="num">{{ '%.2f'|format(cf) }}</span></div>
+    {% endfor %}
+
+    <h3>Остальные оси классификации</h3>
+    <div class="axes">
+    {% for axis, values in result.axes.items() %}
+      <div class="axis"><div class="k">{{ AXIS_RU[axis] }}</div>
+        {% if values %}<div class="v">{{ values[0][1].split(' (')[0] }} <span>{{ '%.2f'|format(values[0][2]) }}</span></div>
+          {% for v in values[1:2] %}<div class="small muted">{{ v[1].split(' (')[0] }} {{ '%.2f'|format(v[2]) }}</div>{% endfor %}
+        {% else %}<div class="v muted">не определено</div>{% endif %}
+      </div>
+    {% endfor %}
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Объяснение: как получен ответ</h2>
+    <pre class="tree">{% for line in result.explain %}{{ line }}
+{% endfor %}</pre>
+  </div>
+
+  {% if result.why_not %}
+  <div class="card">
+    <h2>Почему не другие жанры</h2>
+    {% for g, lines in result.why_not %}
+      <details {{ 'open' if loop.first }}><summary><b>{{ gname(g) }}</b></summary>
+      <pre class="tree">{% for line in lines %}{{ line }}
+{% endfor %}</pre></details>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <div class="grid2">
+    <div class="card">
+      <h2>Модель машинного обучения</h2>
+      <p class="small muted">Случайный лес, вероятности классов</p>
+      {% for g, p in result.ml %}
+        <div class="bar"><span>{{ gname(g) }}</span><div class="track"><div class="fill ml" style="width:{{ (p*100)|round }}%"></div></div><span class="num">{{ '%.2f'|format(p) }}</span></div>
+      {% endfor %}
+      {% if result.hybrid %}
+      <h3>Гибридное объединение</h3>
+      <table><tr><th>Жанр</th><th class="num">Правила</th><th class="num">ML*0,7</th><th class="num">Итог</th></tr>
+      {% for h in result.hybrid[:5] %}
+        <tr><td>{{ gname(h.genre) }}</td><td class="num">{{ '%.2f'|format(h.rules) }}</td><td class="num">{{ '%.2f'|format(h.ml) }}</td><td class="num"><b>{{ '%.2f'|format(h.final) }}</b></td></tr>
+      {% endfor %}</table>
+      {% endif %}
+    </div>
+    <div class="card">
+      <h2>Фрейм жанра «{{ gname(result.best) }}»</h2>
+      <table>
+      {% for slot, value, src in result.frame %}
+        <tr><td class="muted small">{{ SLOT_RU.get(slot, slot) }}</td><td>{{ value }}
+          {% if src != result.best %}<span class="tag">от «{{ gname(src) if src != 'music' else 'музыка' }}»</span>{% endif %}</td></tr>
+      {% endfor %}
+      </table>
+      <p class="small muted">Совпадение с типичным профилем жанра (фрейм): {{ '%.0f'|format(result.typicality*100) }} %</p>
+      {% if result.nearest %}<p class="small muted">Близкие жанры (по Жаккару): {% for g, s in result.nearest %}{{ gname(g) }} {{ '%.2f'|format(s) }}{{ ', ' if not loop.last }}{% endfor %}</p>{% endif %}
+    </div>
+  </div>
+
+  {% if result.agenda %}
+  <div class="card">
+    <h2>Журнал прямого вывода</h2>
+    <table><tr><th>Шаг</th><th>Правило</th><th>Заключение</th><th class="num">Вклад КУ</th></tr>
+    {% for a in result.agenda %}
+      <tr><td>{{ a.step }}</td><td>{{ a.rule }}</td><td>{{ a.concept }}</td><td class="num">{{ '%.2f'|format(a.contribution) }}</td></tr>
+    {% endfor %}</table>
+  </div>
+  {% endif %}
+
+  <div class="card">
+    <h2>Проверка по онтологии (OWL + HermiT)</h2>
+    <p class="small muted">Произведение добавляется в онтологию как экземпляр класса «{{ gname(result.best) }}»;
+      рассуждатель проверяет непротиворечивость и выводит определённые классы. Занимает несколько секунд.</p>
+    <button class="btn ghost" type="button" onclick="ontoCheck('{{ result.best }}')">Проверить</button>
+    <div id="onto-res"></div>
+  </div>
+  {% else %}
+  <div class="card"><h2>Жанр не определён</h2>
+    <p class="muted">Ни одно правило не дало положительной уверенности. Добавьте признаки или используйте гибридный вывод.</p></div>
+  {% endif %}
+{% else %}
+  <div class="card"><h2>Нет результата</h2>
+    <p class="muted">Заполните описание слева или выберите произведение из каталога.</p></div>
+{% endif %}
+</div>
+</div>
+
+<script>
+async function ontoCheck(genre) {
+  const box = document.getElementById('onto-res');
+  box.textContent = 'Рассуждатель HermiT работает…';
+  const fd = new FormData(document.getElementById('caseform'));
+  fd.append('genre', genre);
+  const r = await fetch('{{ url_for('ontology_check') }}', {method: 'POST', body: fd});
+  const j = await r.json();
+  box.innerHTML = j.consistent
+    ? `<span class="tag ok">онтология непротиворечива</span> (${j.seconds.toFixed(1)} с)<br>` +
+      (j.classes.length ? 'Выведенные классы: <b>' + j.classes.join('</b>, <b>') + '</b>' : 'Определённые классы не выведены')
+    : `<span class="tag bad">противоречие</span> - жанр «${j.genre}» несовместим с описанием`;
+}
+</script>
+{% endblock %}

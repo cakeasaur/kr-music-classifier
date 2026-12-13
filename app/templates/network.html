@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block body %}
+<h1>Семантическая сеть</h1>
+<p class="lead">Узлы - жанры, эпохи, инструменты и приёмы; дуги - отношения «является», «повлиял на»,
+  «типичный инструмент», «характерный приём», «эпоха». Сеть строится из базы знаний Prolog.</p>
+
+<div class="grid2">
+  <div class="card">
+    <h2>Путь между понятиями</h2>
+    <form class="row" style="grid-template-columns: 1fr 1fr auto">
+      <select name="a">{% for n in nodes %}<option value="{{ n }}" {{ 'selected' if n == a }}>{{ name(n) }}</option>{% endfor %}</select>
+      <select name="b">{% for n in nodes %}<option value="{{ n }}" {{ 'selected' if n == b }}>{{ name(n) }}</option>{% endfor %}</select>
+      <input type="hidden" name="center" value="{{ center }}">
+      <button class="btn">Найти</button>
+    </form>
+    {% if path %}
+      <pre class="tree">{% for s in path %}{{ s }}
+{% endfor %}</pre>
+    {% else %}<p class="muted">Путь не найден.</p>{% endif %}
+    {% if chain %}
+      <h3>Цепочка влияний</h3>
+      <p>{% for g in chain %}{{ gname(g) }}{{ ' -> ' if not loop.last }}{% endfor %}</p>
+    {% endif %}
+  </div>
+  <div class="card">
+    <h2>Окрестность понятия</h2>
+    <form class="row" style="grid-template-columns: 1fr auto">
+      <select name="center">{% for n in nodes %}<option value="{{ n }}" {{ 'selected' if n == center }}>{{ name(n) }}</option>{% endfor %}</select>
+      <input type="hidden" name="a" value="{{ a }}"><input type="hidden" name="b" value="{{ b }}">
+      <button class="btn">Показать</button>
+    </form>
+    {% if nearest %}<p class="small muted">Ближайшие жанры: {% for g, s in nearest[:4] %}{{ gname(g) }} ({{ '%.2f'|format(s) }}){{ ', ' if not loop.last }}{% endfor %}</p>{% endif %}
+    <img class="fig" src="{{ url_for('network_png', center=center) }}" alt="окрестность">
+  </div>
+</div>
+<div class="card">
+  <h2>Жанры, эпохи и влияния</h2>
+  <img class="fig" src="{{ url_for('network_png') }}" alt="сеть жанров">
+</div>
+{% endblock %}

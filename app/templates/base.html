@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}Классификатор музыки{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+  <div class="brand">Классификатор музыкальных произведений<small>экспертная система</small></div>
+  <nav>
+    {% set p = request.path %}
+    <a href="{{ url_for('index') }}" class="{{ 'on' if p == '/' }}">Классификация</a>
+    <a href="{{ url_for('catalog') }}" class="{{ 'on' if p.startswith('/catalog') }}">Каталог</a>
+    <a href="{{ url_for('network') }}" class="{{ 'on' if p.startswith('/network') }}">Семантическая сеть</a>
+    <a href="{{ url_for('onto_page') }}" class="{{ 'on' if p.startswith('/ontology') }}">Онтология</a>
+    <a href="{{ url_for('kb_page') }}" class="{{ 'on' if p.startswith('/kb') }}">База правил</a>
+    <a href="{{ url_for('experiments') }}" class="{{ 'on' if p.startswith('/experiments') }}">Эксперименты</a>
+  </nav>
+</header>
+<main>{% block body %}{% endblock %}</main>
+</body>
+</html>

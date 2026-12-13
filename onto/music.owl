@@ -1,0 +1,2591 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xml:base="http://tsu.tula.ru/onto/music.owl"
+         xmlns="http://tsu.tula.ru/onto/music.owl#"
+         xmlns:swrl="http://www.w3.org/2003/11/swrl#">
+
+<owl:Ontology rdf:about="http://tsu.tula.ru/onto/music.owl"/>
+
+<owl:ObjectProperty rdf:about="#usesInstrument">
+  <rdfs:domain rdf:resource="#Track"/>
+  <rdfs:range rdf:resource="#Instrument"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasTrait">
+  <rdfs:domain rdf:resource="#Track"/>
+  <rdfs:range rdf:resource="#Trait"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#performedBy">
+  <rdfs:domain rdf:resource="#Track"/>
+  <rdfs:range rdf:resource="#Performer"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#belongsToEra">
+  <rdfs:domain rdf:resource="#Track"/>
+  <rdfs:range rdf:resource="#Era"/>
+</owl:ObjectProperty>
+
+<owl:DatatypeProperty rdf:about="#hasBPM">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Track"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#composedIn">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Track"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hasMode">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Track"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:Class rdf:about="#Track">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdfs:label xml:lang="ru">музыкальное произведение</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Instrument">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdfs:label xml:lang="ru">инструмент</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Trait">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdfs:label xml:lang="ru">музыкальный приём</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Performer">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdfs:label xml:lang="ru">исполнитель / композитор</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Era">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdfs:label xml:lang="ru">эпоха</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#AcademicMusic">
+  <rdfs:subClassOf rdf:resource="#Track"/>
+  <owl:disjointWith rdf:resource="#PopularMusic"/>
+  <rdfs:subClassOf>
+    <owl:Class>
+      <owl:complementOf>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#usesInstrument"/>
+          <owl:someValuesFrom rdf:resource="#ElectronicInstrument"/>
+        </owl:Restriction>
+      </owl:complementOf>
+    </owl:Class>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Class>
+      <owl:complementOf>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#usesInstrument"/>
+          <owl:someValuesFrom rdf:resource="#ElectricInstrument"/>
+        </owl:Restriction>
+      </owl:complementOf>
+    </owl:Class>
+  </rdfs:subClassOf>
+  <rdfs:label xml:lang="ru">академическая музыка</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#PopularMusic">
+  <rdfs:subClassOf rdf:resource="#Track"/>
+  <rdfs:label xml:lang="ru">популярная музыка</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Baroque">
+  <rdfs:subClassOf rdf:resource="#AcademicMusic"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#composedIn"/>
+      <owl:allValuesFrom>
+        <rdfs:Datatype>
+          <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+          <owl:withRestrictions>
+            <rdf:Description>
+              <rdf:first>
+                <rdf:Description>
+                  <xsd:maxInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1770</xsd:maxInclusive>
+                </rdf:Description>
+              </rdf:first>
+              <rdf:rest>
+                <rdf:Description>
+                  <rdf:first>
+                    <rdf:Description>
+                      <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1580</xsd:minInclusive>
+                    </rdf:Description>
+                  </rdf:first>
+                  <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                </rdf:Description>
+              </rdf:rest>
+            </rdf:Description>
+          </owl:withRestrictions>
+        </rdfs:Datatype>
+      </owl:allValuesFrom>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label xml:lang="ru">барокко</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Classicism">
+  <rdfs:subClassOf rdf:resource="#AcademicMusic"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#composedIn"/>
+      <owl:allValuesFrom>
+        <rdfs:Datatype>
+          <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+          <owl:withRestrictions>
+            <rdf:Description>
+              <rdf:first>
+                <rdf:Description>
+                  <xsd:maxInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1840</xsd:maxInclusive>
+                </rdf:Description>
+              </rdf:first>
+              <rdf:rest>
+                <rdf:Description>
+                  <rdf:first>
+                    <rdf:Description>
+                      <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1740</xsd:minInclusive>
+                    </rdf:Description>
+                  </rdf:first>
+                  <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                </rdf:Description>
+              </rdf:rest>
+            </rdf:Description>
+          </owl:withRestrictions>
+        </rdfs:Datatype>
+      </owl:allValuesFrom>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label xml:lang="ru">венский классицизм</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Romanticism">
+  <rdfs:subClassOf rdf:resource="#AcademicMusic"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#composedIn"/>
+      <owl:allValuesFrom>
+        <rdfs:Datatype>
+          <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+          <owl:withRestrictions>
+            <rdf:Description>
+              <rdf:first>
+                <rdf:Description>
+                  <xsd:maxInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1930</xsd:maxInclusive>
+                </rdf:Description>
+              </rdf:first>
+              <rdf:rest>
+                <rdf:Description>
+                  <rdf:first>
+                    <rdf:Description>
+                      <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1800</xsd:minInclusive>
+                    </rdf:Description>
+                  </rdf:first>
+                  <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                </rdf:Description>
+              </rdf:rest>
+            </rdf:Description>
+          </owl:withRestrictions>
+        </rdfs:Datatype>
+      </owl:allValuesFrom>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label xml:lang="ru">романтизм</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Jazz">
+  <rdfs:subClassOf rdf:resource="#PopularMusic"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#composedIn"/>
+      <owl:allValuesFrom>
+        <rdfs:Datatype>
+          <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+          <owl:withRestrictions>
+            <rdf:Description>
+              <rdf:first>
+                <rdf:Description>
+                  <xsd:maxInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2100</xsd:maxInclusive>
+                </rdf:Description>
+              </rdf:first>
+              <rdf:rest>
+                <rdf:Description>
+                  <rdf:first>
+                    <rdf:Description>
+                      <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1910</xsd:minInclusive>
+                    </rdf:Description>
+                  </rdf:first>
+                  <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                </rdf:Description>
+              </rdf:rest>
+            </rdf:Description>
+          </owl:withRestrictions>
+        </rdfs:Datatype>
+      </owl:allValuesFrom>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label xml:lang="ru">джаз</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Blues">
+  <rdfs:subClassOf rdf:resource="#PopularMusic"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#composedIn"/>
+      <owl:allValuesFrom>
+        <rdfs:Datatype>
+          <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+          <owl:withRestrictions>
+            <rdf:Description>
+              <rdf:first>
+                <rdf:Description>
+                  <xsd:maxInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2100</xsd:maxInclusive>
+                </rdf:Description>
+              </rdf:first>
+              <rdf:rest>
+                <rdf:Description>
+                  <rdf:first>
+                    <rdf:Description>
+                      <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1890</xsd:minInclusive>
+                    </rdf:Description>
+                  </rdf:first>
+                  <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                </rdf:Description>
+              </rdf:rest>
+            </rdf:Description>
+          </owl:withRestrictions>
+        </rdfs:Datatype>
+      </owl:allValuesFrom>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label xml:lang="ru">блюз</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Rock">
+  <rdfs:subClassOf rdf:resource="#PopularMusic"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#composedIn"/>
+      <owl:allValuesFrom>
+        <rdfs:Datatype>
+          <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+          <owl:withRestrictions>
+            <rdf:Description>
+              <rdf:first>
+                <rdf:Description>
+                  <xsd:maxInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2100</xsd:maxInclusive>
+                </rdf:Description>
+              </rdf:first>
+              <rdf:rest>
+                <rdf:Description>
+                  <rdf:first>
+                    <rdf:Description>
+                      <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1950</xsd:minInclusive>
+                    </rdf:Description>
+                  </rdf:first>
+                  <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                </rdf:Description>
+              </rdf:rest>
+            </rdf:Description>
+          </owl:withRestrictions>
+        </rdfs:Datatype>
+      </owl:allValuesFrom>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label xml:lang="ru">рок</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Pop">
+  <rdfs:subClassOf rdf:resource="#PopularMusic"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#composedIn"/>
+      <owl:allValuesFrom>
+        <rdfs:Datatype>
+          <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+          <owl:withRestrictions>
+            <rdf:Description>
+              <rdf:first>
+                <rdf:Description>
+                  <xsd:maxInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2100</xsd:maxInclusive>
+                </rdf:Description>
+              </rdf:first>
+              <rdf:rest>
+                <rdf:Description>
+                  <rdf:first>
+                    <rdf:Description>
+                      <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1950</xsd:minInclusive>
+                    </rdf:Description>
+                  </rdf:first>
+                  <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                </rdf:Description>
+              </rdf:rest>
+            </rdf:Description>
+          </owl:withRestrictions>
+        </rdfs:Datatype>
+      </owl:allValuesFrom>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label xml:lang="ru">поп</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Electronic">
+  <rdfs:subClassOf rdf:resource="#PopularMusic"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#composedIn"/>
+      <owl:allValuesFrom>
+        <rdfs:Datatype>
+          <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+          <owl:withRestrictions>
+            <rdf:Description>
+              <rdf:first>
+                <rdf:Description>
+                  <xsd:maxInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2100</xsd:maxInclusive>
+                </rdf:Description>
+              </rdf:first>
+              <rdf:rest>
+                <rdf:Description>
+                  <rdf:first>
+                    <rdf:Description>
+                      <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1950</xsd:minInclusive>
+                    </rdf:Description>
+                  </rdf:first>
+                  <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                </rdf:Description>
+              </rdf:rest>
+            </rdf:Description>
+          </owl:withRestrictions>
+        </rdfs:Datatype>
+      </owl:allValuesFrom>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label xml:lang="ru">электронная музыка</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#HipHop">
+  <rdfs:subClassOf rdf:resource="#PopularMusic"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#composedIn"/>
+      <owl:allValuesFrom>
+        <rdfs:Datatype>
+          <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+          <owl:withRestrictions>
+            <rdf:Description>
+              <rdf:first>
+                <rdf:Description>
+                  <xsd:maxInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2100</xsd:maxInclusive>
+                </rdf:Description>
+              </rdf:first>
+              <rdf:rest>
+                <rdf:Description>
+                  <rdf:first>
+                    <rdf:Description>
+                      <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1973</xsd:minInclusive>
+                    </rdf:Description>
+                  </rdf:first>
+                  <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                </rdf:Description>
+              </rdf:rest>
+            </rdf:Description>
+          </owl:withRestrictions>
+        </rdfs:Datatype>
+      </owl:allValuesFrom>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:label xml:lang="ru">хип-хоп</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Swing">
+  <rdfs:subClassOf rdf:resource="#Jazz"/>
+  <rdfs:label xml:lang="ru">свинг</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Bebop">
+  <rdfs:subClassOf rdf:resource="#Jazz"/>
+  <rdfs:label xml:lang="ru">бибоп</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#CoolJazz">
+  <rdfs:subClassOf rdf:resource="#Jazz"/>
+  <rdfs:label xml:lang="ru">кул-джаз</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#ClassicRock">
+  <rdfs:subClassOf rdf:resource="#Rock"/>
+  <rdfs:label xml:lang="ru">классический рок</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#HardRock">
+  <rdfs:subClassOf rdf:resource="#Rock"/>
+  <rdfs:label xml:lang="ru">хард-рок</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#HeavyMetal">
+  <rdfs:subClassOf rdf:resource="#Rock"/>
+  <rdfs:label xml:lang="ru">хэви-метал</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#House">
+  <rdfs:subClassOf rdf:resource="#Electronic"/>
+  <rdfs:label xml:lang="ru">хаус</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Techno">
+  <rdfs:subClassOf rdf:resource="#Electronic"/>
+  <rdfs:label xml:lang="ru">техно</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Ambient">
+  <rdfs:subClassOf rdf:resource="#Electronic"/>
+  <rdfs:label xml:lang="ru">эмбиент</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#DrumAndBass">
+  <rdfs:subClassOf rdf:resource="#Electronic"/>
+  <rdfs:label xml:lang="ru">драм-н-бэйс</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#StringInstrument">
+  <rdfs:subClassOf rdf:resource="#Instrument"/>
+  <rdfs:label xml:lang="ru">струнный инструмент</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#KeyboardInstrument">
+  <rdfs:subClassOf rdf:resource="#Instrument"/>
+  <rdfs:label xml:lang="ru">клавишный инструмент</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#WindInstrument">
+  <rdfs:subClassOf rdf:resource="#Instrument"/>
+  <rdfs:label xml:lang="ru">духовой инструмент</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Voice">
+  <rdfs:subClassOf rdf:resource="#Instrument"/>
+  <rdfs:label xml:lang="ru">голос</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#ElectricInstrument">
+  <rdfs:subClassOf rdf:resource="#Instrument"/>
+  <rdfs:label xml:lang="ru">электроинструмент</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#PercussionInstrument">
+  <rdfs:subClassOf rdf:resource="#Instrument"/>
+  <rdfs:label xml:lang="ru">ударный инструмент</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#ElectronicInstrument">
+  <rdfs:subClassOf rdf:resource="#Instrument"/>
+  <rdfs:label xml:lang="ru">электронный инструмент</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Ensemble">
+  <rdfs:subClassOf rdf:resource="#Instrument"/>
+  <rdfs:label xml:lang="ru">исполнительский коллектив</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#TextureTrait">
+  <rdfs:subClassOf rdf:resource="#Trait"/>
+</owl:Class>
+
+<owl:Class rdf:about="#HarmonyTrait">
+  <rdfs:subClassOf rdf:resource="#Trait"/>
+</owl:Class>
+
+<owl:Class rdf:about="#DynamicsTrait">
+  <rdfs:subClassOf rdf:resource="#Trait"/>
+</owl:Class>
+
+<owl:Class rdf:about="#RhythmTrait">
+  <rdfs:subClassOf rdf:resource="#Trait"/>
+</owl:Class>
+
+<owl:Class rdf:about="#TechniqueTrait">
+  <rdfs:subClassOf rdf:resource="#Trait"/>
+</owl:Class>
+
+<owl:Class rdf:about="#SoundTrait">
+  <rdfs:subClassOf rdf:resource="#Trait"/>
+</owl:Class>
+
+<owl:Class rdf:about="#FormTrait">
+  <rdfs:subClassOf rdf:resource="#Trait"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Composer">
+  <rdfs:subClassOf rdf:resource="#Performer"/>
+  <rdfs:label xml:lang="ru">композитор</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#OrchestraPerformer">
+  <rdfs:subClassOf rdf:resource="#Performer"/>
+  <rdfs:label xml:lang="ru">оркестр</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Band">
+  <rdfs:subClassOf rdf:resource="#Performer"/>
+  <rdfs:label xml:lang="ru">группа (ансамбль)</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Soloist">
+  <rdfs:subClassOf rdf:resource="#Performer"/>
+  <rdfs:label xml:lang="ru">солист</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#ElectronicTrack">
+  <rdfs:subClassOf rdf:resource="#Track"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Track"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#usesInstrument"/>
+          <owl:someValuesFrom rdf:resource="#ElectronicInstrument"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:label xml:lang="ru">электронное произведение</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#VocalTrack">
+  <rdfs:subClassOf rdf:resource="#Track"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Track"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#usesInstrument"/>
+          <owl:someValuesFrom rdf:resource="#Voice"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:label xml:lang="ru">вокальное произведение</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#OrchestralTrack">
+  <rdfs:subClassOf rdf:resource="#Track"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Track"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#usesInstrument"/>
+          <owl:hasValue rdf:resource="#orchestra"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:label xml:lang="ru">оркестровое произведение</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#ImprovisedTrack">
+  <rdfs:subClassOf rdf:resource="#Track"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Track"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#hasTrait"/>
+          <owl:hasValue rdf:resource="#improvisation"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:label xml:lang="ru">произведение с импровизацией</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#FastTrack">
+  <rdfs:subClassOf rdf:resource="#Track"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Track"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#hasBPM"/>
+          <owl:someValuesFrom>
+            <rdfs:Datatype>
+              <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+              <owl:withRestrictions>
+                <rdf:Description>
+                  <rdf:first>
+                    <rdf:Description>
+                      <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">168</xsd:minInclusive>
+                    </rdf:Description>
+                  </rdf:first>
+                  <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                </rdf:Description>
+              </owl:withRestrictions>
+            </rdfs:Datatype>
+          </owl:someValuesFrom>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:label xml:lang="ru">быстрое произведение (&gt;= 168 уд/мин)</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#HeavyTrack">
+  <rdfs:subClassOf rdf:resource="#Track"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Track"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#usesInstrument"/>
+          <owl:hasValue rdf:resource="#distorted_guitar"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:label xml:lang="ru">произведение с перегруженной гитарой</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#DanceTrack">
+  <rdfs:subClassOf rdf:resource="#Track"/>
+  <rdfs:label xml:lang="ru">танцевальное произведение (SWRL)</rdfs:label>
+</owl:Class>
+
+<owl:NamedIndividual rdf:about="#strings">
+  <rdf:type rdf:resource="#StringInstrument"/>
+  <rdfs:label xml:lang="ru">струнные смычковые</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#harpsichord">
+  <rdf:type rdf:resource="#KeyboardInstrument"/>
+  <rdfs:label xml:lang="ru">клавесин</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#organ">
+  <rdf:type rdf:resource="#KeyboardInstrument"/>
+  <rdfs:label xml:lang="ru">орган</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#piano">
+  <rdf:type rdf:resource="#KeyboardInstrument"/>
+  <rdfs:label xml:lang="ru">фортепиано</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#choir">
+  <rdf:type rdf:resource="#Voice"/>
+  <rdfs:label xml:lang="ru">хор</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#vocals">
+  <rdf:type rdf:resource="#Voice"/>
+  <rdfs:label xml:lang="ru">вокал</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#rap_vocals">
+  <rdf:type rdf:resource="#Voice"/>
+  <rdfs:label xml:lang="ru">речитатив (рэп)</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#orchestra">
+  <rdf:type rdf:resource="#Ensemble"/>
+  <rdfs:label xml:lang="ru">симфонический оркестр</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#brass_section">
+  <rdf:type rdf:resource="#WindInstrument"/>
+  <rdfs:label xml:lang="ru">медная духовая группа</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#trumpet">
+  <rdf:type rdf:resource="#WindInstrument"/>
+  <rdfs:label xml:lang="ru">труба</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#saxophone">
+  <rdf:type rdf:resource="#WindInstrument"/>
+  <rdfs:label xml:lang="ru">саксофон</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#clarinet">
+  <rdf:type rdf:resource="#WindInstrument"/>
+  <rdfs:label xml:lang="ru">кларнет</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#flute">
+  <rdf:type rdf:resource="#WindInstrument"/>
+  <rdfs:label xml:lang="ru">флейта</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#harmonica">
+  <rdf:type rdf:resource="#WindInstrument"/>
+  <rdfs:label xml:lang="ru">губная гармоника</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#double_bass">
+  <rdf:type rdf:resource="#StringInstrument"/>
+  <rdfs:label xml:lang="ru">контрабас</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#acoustic_guitar">
+  <rdf:type rdf:resource="#StringInstrument"/>
+  <rdfs:label xml:lang="ru">акустическая гитара</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#electric_guitar">
+  <rdf:type rdf:resource="#ElectricInstrument"/>
+  <rdfs:label xml:lang="ru">электрогитара (чистый звук)</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#distorted_guitar">
+  <rdf:type rdf:resource="#ElectricInstrument"/>
+  <rdfs:label xml:lang="ru">электрогитара с перегрузом</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#bass_guitar">
+  <rdf:type rdf:resource="#ElectricInstrument"/>
+  <rdfs:label xml:lang="ru">бас-гитара</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#drum_kit">
+  <rdf:type rdf:resource="#PercussionInstrument"/>
+  <rdfs:label xml:lang="ru">ударная установка</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#drum_machine">
+  <rdf:type rdf:resource="#ElectronicInstrument"/>
+  <rdfs:label xml:lang="ru">драм-машина</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#synthesizer">
+  <rdf:type rdf:resource="#ElectronicInstrument"/>
+  <rdfs:label xml:lang="ru">синтезатор</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#sampler">
+  <rdf:type rdf:resource="#ElectronicInstrument"/>
+  <rdfs:label xml:lang="ru">сэмплер</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#counterpoint">
+  <rdf:type rdf:resource="#TextureTrait"/>
+  <rdfs:label xml:lang="ru">полифония (контрапункт)</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#homophony">
+  <rdf:type rdf:resource="#TextureTrait"/>
+  <rdfs:label xml:lang="ru">гомофония (мелодия и аккомпанемент)</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#basso_continuo">
+  <rdf:type rdf:resource="#HarmonyTrait"/>
+  <rdfs:label xml:lang="ru">генерал-бас (basso continuo)</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#chromatic_harmony">
+  <rdf:type rdf:resource="#HarmonyTrait"/>
+  <rdfs:label xml:lang="ru">хроматическая гармония</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#extended_harmony">
+  <rdf:type rdf:resource="#HarmonyTrait"/>
+  <rdfs:label xml:lang="ru">расширенные аккорды (септ-, нонаккорды)</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#modal_harmony">
+  <rdf:type rdf:resource="#HarmonyTrait"/>
+  <rdfs:label xml:lang="ru">модальная гармония</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#blue_notes">
+  <rdf:type rdf:resource="#HarmonyTrait"/>
+  <rdfs:label xml:lang="ru">блюзовые ноты</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#power_chords">
+  <rdf:type rdf:resource="#HarmonyTrait"/>
+  <rdfs:label xml:lang="ru">квинтовые аккорды (power chords)</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#terraced_dynamics">
+  <rdf:type rdf:resource="#DynamicsTrait"/>
+  <rdfs:label xml:lang="ru">террасообразная динамика</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#wide_dynamics">
+  <rdf:type rdf:resource="#DynamicsTrait"/>
+  <rdfs:label xml:lang="ru">широкий динамический диапазон</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#long_build">
+  <rdf:type rdf:resource="#DynamicsTrait"/>
+  <rdfs:label xml:lang="ru">долгое нарастание</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#steady_pulse">
+  <rdf:type rdf:resource="#RhythmTrait"/>
+  <rdfs:label xml:lang="ru">ровная метрическая пульсация</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#rubato">
+  <rdf:type rdf:resource="#RhythmTrait"/>
+  <rdfs:label xml:lang="ru">рубато (свободный темп)</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#triple_meter">
+  <rdf:type rdf:resource="#RhythmTrait"/>
+  <rdfs:label xml:lang="ru">трёхдольный размер</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#odd_meter">
+  <rdf:type rdf:resource="#RhythmTrait"/>
+  <rdfs:label xml:lang="ru">нечётный размер (5/4, 7/8)</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#swing_feel">
+  <rdf:type rdf:resource="#RhythmTrait"/>
+  <rdfs:label xml:lang="ru">свинговая ритмика</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#shuffle">
+  <rdf:type rdf:resource="#RhythmTrait"/>
+  <rdfs:label xml:lang="ru">шаффл</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#backbeat">
+  <rdf:type rdf:resource="#RhythmTrait"/>
+  <rdfs:label xml:lang="ru">бэкбит (акцент на 2 и 4)</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#four_on_floor">
+  <rdf:type rdf:resource="#RhythmTrait"/>
+  <rdfs:label xml:lang="ru">бочка на каждую долю</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#breakbeat">
+  <rdf:type rdf:resource="#RhythmTrait"/>
+  <rdfs:label xml:lang="ru">брейкбит</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#boom_bap">
+  <rdf:type rdf:resource="#RhythmTrait"/>
+  <rdfs:label xml:lang="ru">бум-бэп</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#gallop_rhythm">
+  <rdf:type rdf:resource="#RhythmTrait"/>
+  <rdfs:label xml:lang="ru">галопирующий ритм</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#double_bass_drum">
+  <rdf:type rdf:resource="#RhythmTrait"/>
+  <rdfs:label xml:lang="ru">двойная бас-бочка</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#latin_rhythm">
+  <rdf:type rdf:resource="#RhythmTrait"/>
+  <rdfs:label xml:lang="ru">латиноамериканская ритмика</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#syncopation">
+  <rdf:type rdf:resource="#RhythmTrait"/>
+  <rdfs:label xml:lang="ru">синкопы</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#no_pulse">
+  <rdf:type rdf:resource="#RhythmTrait"/>
+  <rdfs:label xml:lang="ru">отсутствие выраженного пульса</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#walking_bass">
+  <rdf:type rdf:resource="#TechniqueTrait"/>
+  <rdfs:label xml:lang="ru">шагающий бас (walking bass)</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#improvisation">
+  <rdf:type rdf:resource="#TechniqueTrait"/>
+  <rdfs:label xml:lang="ru">импровизация</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#call_and_response">
+  <rdf:type rdf:resource="#TechniqueTrait"/>
+  <rdfs:label xml:lang="ru">вопросно-ответная перекличка</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#guitar_solo">
+  <rdf:type rdf:resource="#TechniqueTrait"/>
+  <rdfs:label xml:lang="ru">гитарное соло</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#riff_based">
+  <rdf:type rdf:resource="#TechniqueTrait"/>
+  <rdfs:label xml:lang="ru">построение на рифе</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#palm_muting">
+  <rdf:type rdf:resource="#TechniqueTrait"/>
+  <rdfs:label xml:lang="ru">глушение ладонью (palm muting)</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#sampling">
+  <rdf:type rdf:resource="#TechniqueTrait"/>
+  <rdfs:label xml:lang="ru">сэмплирование</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#rap_flow">
+  <rdf:type rdf:resource="#TechniqueTrait"/>
+  <rdfs:label xml:lang="ru">рэп-читка (флоу)</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#sub_bass">
+  <rdf:type rdf:resource="#SoundTrait"/>
+  <rdfs:label xml:lang="ru">суб-бас</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#sustained_pads">
+  <rdf:type rdf:resource="#SoundTrait"/>
+  <rdfs:label xml:lang="ru">протяжные пэды</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#drone">
+  <rdf:type rdf:resource="#SoundTrait"/>
+  <rdfs:label xml:lang="ru">бурдон (тянущийся тон)</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#repetition">
+  <rdf:type rdf:resource="#FormTrait"/>
+  <rdfs:label xml:lang="ru">многократное повторение паттерна</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#sonata_form">
+  <rdf:type rdf:resource="#FormTrait"/>
+  <rdfs:label xml:lang="ru">сонатная форма</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#verse_chorus">
+  <rdf:type rdf:resource="#FormTrait"/>
+  <rdfs:label xml:lang="ru">куплетно-припевная форма</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#twelve_bar">
+  <rdf:type rdf:resource="#FormTrait"/>
+  <rdfs:label xml:lang="ru">12-тактовый блюзовый квадрат</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#hook">
+  <rdf:type rdf:resource="#FormTrait"/>
+  <rdfs:label xml:lang="ru">запоминающийся «крючок» (hook)</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#baroque_era">
+  <rdf:type rdf:resource="#Era"/>
+  <rdfs:label xml:lang="ru">эпоха барокко (1600-1750)</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#classical_era">
+  <rdf:type rdf:resource="#Era"/>
+  <rdfs:label xml:lang="ru">эпоха классицизма (1750-1820)</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#romantic_era">
+  <rdf:type rdf:resource="#Era"/>
+  <rdfs:label xml:lang="ru">эпоха романтизма (1815-1910)</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#early_20th">
+  <rdf:type rdf:resource="#Era"/>
+  <rdfs:label xml:lang="ru">первая половина XX века (1900-1945)</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#postwar">
+  <rdf:type rdf:resource="#Era"/>
+  <rdfs:label xml:lang="ru">послевоенный период (1945-1979)</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#digital_era">
+  <rdf:type rdf:resource="#Era"/>
+  <rdfs:label xml:lang="ru">цифровая эпоха (с 1980)</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#track_1">
+  <rdf:type rdf:resource="#Baroque"/>
+  <usesInstrument rdf:resource="#harpsichord"/>
+  <usesInstrument rdf:resource="#strings"/>
+  <hasTrait rdf:resource="#counterpoint"/>
+  <hasTrait rdf:resource="#terraced_dynamics"/>
+  <hasTrait rdf:resource="#basso_continuo"/>
+  <hasTrait rdf:resource="#steady_pulse"/>
+  <performedBy rdf:resource="#performer_1"/>
+  <belongsToEra rdf:resource="#baroque_era"/>
+  <rdfs:label xml:lang="ru">И. С. Бах - Бранденбургский концерт № 3, ч. 1</rdfs:label>
+  <composedIn rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1721</composedIn>
+  <hasBPM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">100</hasBPM>
+  <hasMode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">major</hasMode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#performer_1">
+  <rdf:type rdf:resource="#Composer"/>
+  <rdfs:label xml:lang="ru">И. С. Бах</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#track_2">
+  <rdf:type rdf:resource="#Baroque"/>
+  <usesInstrument rdf:resource="#harpsichord"/>
+  <usesInstrument rdf:resource="#strings"/>
+  <hasTrait rdf:resource="#terraced_dynamics"/>
+  <hasTrait rdf:resource="#basso_continuo"/>
+  <hasTrait rdf:resource="#steady_pulse"/>
+  <performedBy rdf:resource="#performer_2"/>
+  <belongsToEra rdf:resource="#baroque_era"/>
+  <rdfs:label xml:lang="ru">А. Вивальди - Времена года. Весна, ч. 1</rdfs:label>
+  <composedIn rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1725</composedIn>
+  <hasBPM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">104</hasBPM>
+  <hasMode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">major</hasMode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#performer_2">
+  <rdf:type rdf:resource="#Composer"/>
+  <rdfs:label xml:lang="ru">А. Вивальди</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#track_3">
+  <rdf:type rdf:resource="#Baroque"/>
+  <usesInstrument rdf:resource="#organ"/>
+  <hasTrait rdf:resource="#counterpoint"/>
+  <hasTrait rdf:resource="#rubato"/>
+  <performedBy rdf:resource="#performer_1"/>
+  <belongsToEra rdf:resource="#baroque_era"/>
+  <rdfs:label xml:lang="ru">И. С. Бах - Токката и фуга ре минор</rdfs:label>
+  <composedIn rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1708</composedIn>
+  <hasBPM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">70</hasBPM>
+  <hasMode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">minor</hasMode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#track_4">
+  <rdf:type rdf:resource="#Baroque"/>
+  <usesInstrument rdf:resource="#choir"/>
+  <usesInstrument rdf:resource="#trumpet"/>
+  <usesInstrument rdf:resource="#strings"/>
+  <hasTrait rdf:resource="#counterpoint"/>
+  <hasTrait rdf:resource="#terraced_dynamics"/>
+  <hasTrait rdf:resource="#basso_continuo"/>
+  <performedBy rdf:resource="#performer_3"/>
+  <belongsToEra rdf:resource="#baroque_era"/>
+  <rdfs:label xml:lang="ru">Г. Ф. Гендель - Аллилуйя (оратория «Мессия»)</rdfs:label>
+  <composedIn rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1741</composedIn>
+  <hasBPM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">92</hasBPM>
+  <hasMode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">major</hasMode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#performer_3">
+  <rdf:type rdf:resource="#Composer"/>
+  <rdfs:label xml:lang="ru">Г. Ф. Гендель</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#track_5">
+  <rdf:type rdf:resource="#Baroque"/>
+  <usesInstrument rdf:resource="#harpsichord"/>
+  <usesInstrument rdf:resource="#strings"/>
+  <hasTrait rdf:resource="#counterpoint"/>
+  <hasTrait rdf:resource="#basso_continuo"/>
+  <hasTrait rdf:resource="#steady_pulse"/>
+  <performedBy rdf:resource="#performer_4"/>
+  <belongsToEra rdf:resource="#baroque_era"/>
+  <rdfs:label xml:lang="ru">И. Пахельбель - Канон ре мажор</rdfs:label>
+  <composedIn rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1680</composedIn>
+  <hasBPM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">60</hasBPM>
+  <hasMode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">major</hasMode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#performer_4">
+  <rdf:type rdf:resource="#Composer"/>
+  <rdfs:label xml:lang="ru">И. Пахельбель</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#track_6">
+  <rdf:type rdf:resource="#Baroque"/>
+  <usesInstrument rdf:resource="#strings"/>
+  <hasTrait rdf:resource="#counterpoint"/>
+  <hasTrait rdf:resource="#basso_continuo"/>
+  <performedBy rdf:resource="#performer_1"/>
+  <belongsToEra rdf:resource="#baroque_era"/>
+  <rdfs:label xml:lang="ru">И. С. Бах - Ария (Сюита № 3)</rdfs:label>
+  <composedIn rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1730</composedIn>
+  <hasBPM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">60</hasBPM>
+  <hasMode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">major</hasMode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#track_7">
+  <rdf:type rdf:resource="#Classicism"/>
+  <usesInstrument rdf:resource="#strings"/>
+  <hasTrait rdf:resource="#homophony"/>
+  <hasTrait rdf:resource="#sonata_form"/>
+  <performedBy rdf:resource="#performer_5"/>
+  <belongsToEra rdf:resource="#classical_era"/>
+  <rdfs:label xml:lang="ru">В. А. Моцарт - Маленькая ночная серенада, ч. 1</rdfs:label>
+  <composedIn rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1787</composedIn>
+  <hasBPM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">140</hasBPM>
+  <hasMode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">major</hasMode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#performer_5">
+  <rdf:type rdf:resource="#Composer"/>
+  <rdfs:label xml:lang="ru">В. А. Моцарт</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#track_8">
+  <rdf:type rdf:resource="#Classicism"/>
+  <usesInstrument rdf:resource="#strings"/>
+  <usesInstrument rdf:resource="#orchestra"/>
+  <hasTrait rdf:resource="#homophony"/>
+  <hasTrait rdf:resource="#sonata_form"/>
+  <performedBy rdf:resource="#performer_5"/>
+  <belongsToEra rdf:resource="#classical_era"/>
+  <rdfs:label xml:lang="ru">В. А. Моцарт - Симфония № 40, ч. 1</rdfs:label>
+  <composedIn rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1788</composedIn>
+  <hasBPM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">112</hasBPM>
+  <hasMode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">minor</hasMode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#track_9">
+  <rdf:type rdf:resource="#Classicism"/>
+  <usesInstrument rdf:resource="#strings"/>
+  <usesInstrument rdf:resource="#orchestra"/>
+  <hasTrait rdf:resource="#wide_dynamics"/>
+  <hasTrait rdf:resource="#homophony"/>
+  <performedBy rdf:resource="#performer_6"/>
+  <belongsToEra rdf:resource="#classical_era"/>
+  <rdfs:label xml:lang="ru">Й. Гайдн - Симфония № 94 «Сюрприз», ч. 2</rdfs:label>
+  <composedIn rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1791</composedIn>
+  <hasBPM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">105</hasBPM>
+  <hasMode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">major</hasMode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#performer_6">
+  <rdf:type rdf:resource="#Composer"/>
+  <rdfs:label xml:lang="ru">Й. Гайдн</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#track_10">
+  <rdf:type rdf:resource="#Classicism"/>
+  <usesInstrument rdf:resource="#piano"/>
+  <hasTrait rdf:resource="#homophony"/>
+  <performedBy rdf:resource="#performer_5"/>
+  <belongsToEra rdf:resource="#classical_era"/>
+  <rdfs:label xml:lang="ru">В. А. Моцарт - Турецкий марш (Соната № 11)</rdfs:label>
+  <composedIn rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1783</composedIn>
+  <hasBPM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">132</hasBPM>
+  <hasMode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">minor</hasMode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#track_11">
+  <rdf:type rdf:resource="#Classicism"/>
+  <usesInstrument rdf:resource="#piano"/>
+  <hasTrait rdf:resource="#homophony"/>
+  <hasTrait rdf:resource="#rubato"/>
+  <performedBy rdf:resource="#performer_7"/>
+  <belongsToEra rdf:resource="#classical_era"/>
+  <rdfs:label xml:lang="ru">Л. ван Бетховен - К Элизе</rdfs:label>
+  <composedIn rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1810</composedIn>
+  <hasBPM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">75</hasBPM>
+  <hasMode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">minor</hasMode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#performer_7">
+  <rdf:type rdf:resource="#Composer"/>
+  <rdfs:label xml:lang="ru">Л. ван Бетховен</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#track_12">
+  <rdf:type rdf:resource="#Romanticism"/>
+  <usesInstrument rdf:resource="#piano"/>
+  <hasTrait rdf:resource="#homophony"/>
+  <hasTrait rdf:resource="#rubato"/>
+  <hasTrait rdf:resource="#chromatic_harmony"/>
+  <performedBy rdf:resource="#performer_8"/>
+  <belongsToEra rdf:resource="#romantic_era"/>
+  <rdfs:label xml:lang="ru">Ф. Шопен - Ноктюрн ми-бемоль мажор, op. 9 № 2</rdfs:label>
+  <composedIn rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1832</composedIn>
+  <hasBPM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">60</hasBPM>
+  <hasMode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">major</hasMode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#performer_8">
+  <rdf:type rdf:resource="#Composer"/>
+  <rdfs:label xml:lang="ru">Ф. Шопен</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#track_13">
+  <rdf:type rdf:resource="#Romanticism"/>
+  <usesInstrument rdf:resource="#orchestra"/>
+  <usesInstrument rdf:resource="#strings"/>
+  <usesInstrument rdf:resource="#flute"/>
+  <hasTrait rdf:resource="#wide_dynamics"/>
+  <hasTrait rdf:resource="#triple_meter"/>
+  <hasTrait rdf:resource="#chromatic_harmony"/>
+  <performedBy rdf:resource="#performer_9"/>
+  <belongsToEra rdf:resource="#romantic_era"/>
+  <rdfs:label xml:lang="ru">П. И. Чайковский - Вальс цветов (балет «Щелкунчик»)</rdfs:label>
+  <composedIn rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1892</composedIn>
+  <hasBPM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">140</hasBPM>
+  <hasMode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">major</hasMode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#performer_9">
+  <rdf:type rdf:resource="#Composer"/>
+  <rdfs:label xml:lang="ru">П. И. Чайковский</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#track_14">
+  <rdf:type rdf:resource="#Romanticism"/>
+  <usesInstrument rdf:resource="#strings"/>
+  <usesInstrument rdf:resource="#orchestra"/>
+  <hasTrait rdf:resource="#wide_dynamics"/>
+  <hasTrait rdf:resource="#rubato"/>
+  <performedBy rdf:resource="#performer_10"/>
+  <belongsToEra rdf:resource="#romantic_era"/>
+  <rdfs:label xml:lang="ru">Э. Григ - В пещере горного короля</rdfs:label>
+  <composedIn rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1876</composedIn>
+  <hasBPM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">140</hasBPM>
+  <hasMode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">minor</hasMode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#performer_10">
+  <rdf:type rdf:resource="#Composer"/>
+  <rdfs:label xml:lang="ru">Э. Григ</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#track_15">
+  <rdf:type rdf:resource="#Romanticism"/>
+  <usesInstrument rdf:resource="#piano"/>
+  <usesInstrument rdf:resource="#orchestra"/>
+  <hasTrait rdf:resource="#wide_dynamics"/>
+  <hasTrait rdf:resource="#rubato"/>
+  <hasTrait rdf:resource="#chromatic_harmony"/>
+  <performedBy rdf:resource="#performer_11"/>
+  <belongsToEra rdf:resource="#romantic_era"/>
+  <rdfs:label xml:lang="ru">С. В. Рахманинов - Концерт для фортепиано № 2, ч. 1</rdfs:label>
+  <composedIn rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1901</composedIn>
+  <hasBPM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">80</hasBPM>
+  <hasMode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">minor</hasMode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#performer_11">
+  <rdf:type rdf:resource="#Composer"/>
+  <rdfs:label xml:lang="ru">С. В. Рахманинов</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#track_16">
+  <rdf:type rdf:resource="#Romanticism"/>
+  <usesInstrument rdf:resource="#orchestra"/>
+  <usesInstrument rdf:resource="#brass_section"/>
+  <hasTrait rdf:resource="#wide_dynamics"/>
+  <hasTrait rdf:resource="#chromatic_harmony"/>
+  <performedBy rdf:resource="#performer_12"/>
+  <belongsToEra rdf:resource="#romantic_era"/>
+  <rdfs:label xml:lang="ru">Р. Вагнер - Полёт валькирий</rdfs:label>
+  <composedIn rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1856</composedIn>
+  <hasBPM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">100</hasBPM>
+  <hasMode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">minor</hasMode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#performer_12">
+  <rdf:type rdf:resource="#Composer"/>
+  <rdfs:label xml:lang="ru">Р. Вагнер</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#track_17">
+  <rdf:type rdf:resource="#Romanticism"/>
+  <usesInstrument rdf:resource="#piano"/>
+  <usesInstrument rdf:resource="#vocals"/>
+  <hasTrait rdf:resource="#homophony"/>
+  <hasTrait rdf:resource="#rubato"/>
+  <performedBy rdf:resource="#performer_13"/>
+  <belongsToEra rdf:resource="#romantic_era"/>
+  <rdfs:label xml:lang="ru">Ф. Шуберт - Аве Мария</rdfs:label>
+  <composedIn rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1825</composedIn>
+  <hasBPM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">55</hasBPM>
+  <hasMode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">major</hasMode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#performer_13">
+  <rdf:type rdf:resource="#Composer"/>
+  <rdfs:label xml:lang="ru">Ф. Шуберт</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#track_18">
+  <rdf:type rdf:resource="#Romanticism"/>
+  <usesInstrument rdf:resource="#orchestra"/>
+  <usesInstrument rdf:resource="#brass_section"/>
+  <hasTrait rdf:resource="#wide_dynamics"/>
+  <hasTrait rdf:resource="#chromatic_harmony"/>
+  <performedBy rdf:resource="#performer_14"/>
+  <belongsToEra rdf:resource="#romantic_era"/>
+  <rdfs:label xml:lang="ru">А. Дворжак - Симфония № 9 «Из Нового света», финал</rdfs:label>
+  <composedIn rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1893</composedIn>
+  <hasBPM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">125</hasBPM>
+  <hasMode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">minor</hasMode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#performer_14">
+  <rdf:type rdf:resource="#Composer"/>
+  <rdfs:label xml:lang="ru">А. Дворжак</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#track_19">
+  <rdf:type rdf:resource="#Swing"/>
+  <usesInstrument rdf:resource="#drum_kit"/>
+  <usesInstrument rdf:resource="#brass_section"/>
+  <usesInstrument rdf:resource="#double_bass"/>
+  <usesInstrument rdf:resource="#piano"/>
+  <usesInstrument rdf:resource="#saxophone"/>
+  <hasTrait rdf:resource="#call_and_response"/>
+  <hasTrait rdf:resource="#walking_bass"/>
+  <hasTrait rdf:resource="#swing_feel"/>
+  <performedBy rdf:resource="#performer_15"/>
+  <belongsToEra rdf:resource="#early_20th"/>
+  <rdfs:label xml:lang="ru">Гленн Миллер - In the Mood</rdfs:label>
+  <composedIn rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1939</composedIn>
+  <hasBPM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">172</hasBPM>
+  <hasMode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">major</hasMode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#performer_15">
+  <rdf:type rdf:resource="#OrchestraPerformer"/>
+  <rdfs:label xml:lang="ru">Гленн Миллер</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#track_20">
+  <rdf:type rdf:resource="#Swing"/>
+  <usesInstrument rdf:resource="#clarinet"/>
+  <usesInstrument rdf:resource="#saxophone"/>
+  <usesInstrument rdf:resource="#drum_kit"/>
+  <usesInstrument rdf:resource="#brass_section"/>
+  <hasTrait rdf:resource="#call_and_response"/>
+  <hasTrait rdf:resource="#improvisation"/>
+  <hasTrait rdf:resource="#swing_feel"/>
+  <performedBy rdf:resource="#performer_16"/>
+  <belongsToEra rdf:resource="#early_20th"/>
+  <rdfs:label xml:lang="ru">Бенни Гудмен - Sing, Sing, Sing</rdfs:label>
+  <composedIn rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1937</composedIn>
+  <hasBPM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">215</hasBPM>
+  <hasMode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">minor</hasMode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#performer_16">
+  <rdf:type rdf:resource="#OrchestraPerformer"/>
+  <rdfs:label xml:lang="ru">Бенни Гудмен</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#track_21">
+  <rdf:type rdf:resource="#Swing"/>
+  <usesInstrument rdf:resource="#drum_kit"/>
+  <usesInstrument rdf:resource="#brass_section"/>
+  <usesInstrument rdf:resource="#double_bass"/>
+  <usesInstrument rdf:resource="#piano"/>
+  <usesInstrument rdf:resource="#saxophone"/>
+  <hasTrait rdf:resource="#improvisation"/>
+  <hasTrait rdf:resource="#walking_bass"/>
+  <hasTrait rdf:resource="#swing_feel"/>
+  <performedBy rdf:resource="#performer_17"/>
+  <belongsToEra rdf:resource="#early_20th"/>
+  <rdfs:label xml:lang="ru">Дюк Эллингтон - Take the A Train</rdfs:label>
+  <composedIn rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1941</composedIn>
+  <hasBPM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">165</hasBPM>
+  <hasMode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">major</hasMode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#performer_17">
+  <rdf:type rdf:resource="#OrchestraPerformer"/>
+  <rdfs:label xml:lang="ru">Дюк Эллингтон</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#track_22">
+  <rdf:type rdf:resource="#Swing"/>
+  <usesInstrument rdf:resource="#drum_kit"/>
+  <usesInstrument rdf:resource="#brass_section"/>
+  <usesInstrument rdf:resource="#double_bass"/>
+  <usesInstrument rdf:resource="#piano"/>
+  <usesInstrument rdf:resource="#saxophone"/>
+  <hasTrait rdf:resource="#call_and_response"/>
+  <hasTrait rdf:resource="#improvisation"/>
+  <hasTrait rdf:resource="#twelve_bar"/>
+  <hasTrait rdf:resource="#walking_bass"/>
+  <hasTrait rdf:resource="#swing_feel"/>
+  <performedBy rdf:resource="#performer_18"/>
+  <belongsToEra rdf:resource="#early_20th"/>
+  <rdfs:label xml:lang="ru">Каунт Бейси - One O'Clock Jump</rdfs:label>
+  <composedIn rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1937</composedIn>
+  <hasBPM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">180</hasBPM>
+  <hasMode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">major</hasMode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#performer_18">
+  <rdf:type rdf:resource="#OrchestraPerformer"/>
+  <rdfs:label xml:lang="ru">Каунт Бейси</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#track_23">
+  <rdf:type rdf:resource="#Bebop"/>
+  <usesInstrument rdf:resource="#trumpet"/>
+  <usesInstrument rdf:resource="#drum_kit"/>
+  <usesInstrument rdf:resource="#double_bass"/>
+  <usesInstrument rdf:resource="#piano"/>
+  <usesInstrument rdf:resource="#saxophone"/>
+  <hasTrait rdf:resource="#extended_harmony"/>
+  <hasTrait rdf:resource="#improvisation"/>
+  <hasTrait rdf:resource="#walking_bass"/>
+  <hasTrait rdf:resource="#swing_feel"/>
+  <performedBy rdf:resource="#performer_19"/>
+  <belongsToEra rdf:resource="#early_20th"/>
+  <rdfs:label xml:lang="ru">Чарли Паркер - Ko-Ko</rdfs:label>
+  <composedIn rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1945</composedIn>
+  <hasBPM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">300</hasBPM>
+  <hasMode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">major</hasMode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#performer_19">
+  <rdf:type rdf:resource="#Soloist"/>
+  <rdfs:label xml:lang="ru">Чарли Паркер</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#track_24">
+  <rdf:type rdf:resource="#Bebop"/>
+  <usesInstrument rdf:resource="#trumpet"/>
+  <usesInstrument rdf:resource="#drum_kit"/>
+  <usesInstrument rdf:resource="#double_bass"/>
+  <usesInstrument rdf:resource="#piano"/>
+  <usesInstrument rdf:resource="#saxophone"/>
+  <hasTrait rdf:resource="#extended_harmony"/>
+  <hasTrait rdf:resource="#improvisation"/>
+  <hasTrait rdf:resource="#walking_bass"/>
+  <hasTrait rdf:resource="#swing_feel"/>
+  <performedBy rdf:resource="#performer_20"/>
+  <belongsToEra rdf:resource="#early_20th"/>
+  <rdfs:label xml:lang="ru">Диззи Гиллеспи - Salt Peanuts</rdfs:label>
+  <composedIn rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1945</composedIn>
+  <hasBPM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">280</hasBPM>
+  <hasMode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">major</hasMode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#performer_20">
+  <rdf:type rdf:resource="#Soloist"/>
+  <rdfs:label xml:lang="ru">Диззи Гиллеспи</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#track_25">
+  <rdf:type rdf:resource="#Bebop"/>
+  <usesInstrument rdf:resource="#double_bass"/>
+  <usesInstrument rdf:resource="#piano"/>
+  <usesInstrument rdf:resource="#saxophone"/>
+  <usesInstrument rdf:resource="#drum_kit"/>
+  <hasTrait rdf:resource="#improvisation"/>
+  <hasTrait rdf:resource="#twelve_bar"/>
+  <hasTrait rdf:resource="#walking_bass"/>
+  <hasTrait rdf:resource="#extended_harmony"/>
+  <hasTrait rdf:resource="#swing_feel"/>
+  <performedBy rdf:resource="#performer_21"/>
+  <belongsToEra rdf:resource="#postwar"/>
+  <rdfs:label xml:lang="ru">Телониус Монк - Straight No Chaser</rdfs:label>
+  <composedIn rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1951</composedIn>
+  <hasBPM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">180</hasBPM>
+  <hasMode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">major</hasMode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#performer_21">
+  <rdf:type rdf:resource="#Soloist"/>
+  <rdfs:label xml:lang="ru">Телониус Монк</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#track_26">
+  <rdf:type rdf:resource="#Bebop"/>
+  <usesInstrument rdf:resource="#double_bass"/>
+  <usesInstrument rdf:resource="#piano"/>
+  <usesInstrument rdf:resource="#drum_kit"/>
+  <hasTrait rdf:resource="#extended_harmony"/>
+  <hasTrait rdf:resource="#improvisation"/>
+  <hasTrait rdf:resource="#latin_rhythm"/>
+  <performedBy rdf:resource="#performer_22"/>
+  <belongsToEra rdf:resource="#postwar"/>
+  <rdfs:label xml:lang="ru">Бад Пауэлл - Un Poco Loco</rdfs:label>
+  <composedIn rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1951</composedIn>
+  <hasBPM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">280</hasBPM>
+  <hasMode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">minor</hasMode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#performer_22">
+  <rdf:type rdf:resource="#Soloist"/>
+  <rdfs:label xml:lang="ru">Бад Пауэлл</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#track_27">
+  <rdf:type rdf:resource="#CoolJazz"/>
+  <usesInstrument rdf:resource="#trumpet"/>
+  <usesInstrument rdf:resource="#drum_kit"/>
+  <usesInstrument rdf:resource="#double_bass"/>
+  <usesInstrument rdf:resource="#piano"/>
+  <usesInstrument rdf:resource="#saxophone"/>
+  <hasTrait rdf:resource="#improvisation"/>
+  <hasTrait rdf:resource="#walking_bass"/>
+  <hasTrait rdf:resource="#swing_feel"/>
+  <hasTrait rdf:resource="#modal_harmony"/>
+  <performedBy rdf:resource="#performer_23"/>
+  <belongsToEra rdf:resource="#postwar"/>
+  <rdfs:label xml:lang="ru">Майлз Дэвис - So What</rdfs:label>
+  <composedIn rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1959</composedIn>
+  <hasBPM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">136</hasBPM>
+  <hasMode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">minor</hasMode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#performer_23">
+  <rdf:type rdf:resource="#Soloist"/>
+  <rdfs:label xml:lang="ru">Майлз Дэвис</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#track_28">
+  <rdf:type rdf:resource="#CoolJazz"/>
+  <usesInstrument rdf:resource="#double_bass"/>
+  <usesInstrument rdf:resource="#piano"/>
+  <usesInstrument rdf:resource="#saxophone"/>
+  <usesInstrument rdf:resource="#drum_kit"/>
+  <hasTrait rdf:resource="#extended_harmony"/>
+  <hasTrait rdf:resource="#odd_meter"/>
+  <hasTrait rdf:resource="#improvisation"/>
+  <hasTrait rdf:resource="#swing_feel"/>
+  <performedBy rdf:resource="#performer_24"/>
+  <belongsToEra rdf:resource="#postwar"/>
+  <rdfs:label xml:lang="ru">Дейв Брубек - Take Five</rdfs:label>
+  <composedIn rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1959</composedIn>
+  <hasBPM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">172</hasBPM>
+  <hasMode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">minor</hasMode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#performer_24">
+  <rdf:type rdf:resource="#Soloist"/>
+  <rdfs:label xml:lang="ru">Дейв Брубек</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#track_29">
+  <rdf:type rdf:resource="#CoolJazz"/>
+  <usesInstrument rdf:resource="#double_bass"/>
+  <usesInstrument rdf:resource="#piano"/>
+  <usesInstrument rdf:resource="#vocals"/>
+  <usesInstrument rdf:resource="#trumpet"/>
+  <hasTrait rdf:resource="#extended_harmony"/>
+  <hasTrait rdf:resource="#improvisation"/>
+  <performedBy rdf:resource="#performer_25"/>
+  <belongsToEra rdf:resource="#postwar"/>
+  <rdfs:label xml:lang="ru">Чет Бейкер - My Funny Valentine</rdfs:label>
+  <composedIn rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1954</composedIn>
+  <hasBPM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">65</hasBPM>
+  <hasMode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">minor</hasMode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#performer_25">
+  <rdf:type rdf:resource="#Soloist"/>
+  <rdfs:label xml:lang="ru">Чет Бейкер</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#track_30">
+  <rdf:type rdf:resource="#CoolJazz"/>
+  <usesInstrument rdf:resource="#double_bass"/>
+  <usesInstrument rdf:resource="#piano"/>
+  <usesInstrument rdf:resource="#trumpet"/>
+  <usesInstrument rdf:resource="#drum_kit"/>
+  <hasTrait rdf:resource="#extended_harmony"/>
+  <hasTrait rdf:resource="#improvisation"/>
+  <hasTrait rdf:resource="#modal_harmony"/>
+  <performedBy rdf:resource="#performer_23"/>
+  <belongsToEra rdf:resource="#postwar"/>
+  <rdfs:label xml:lang="ru">Майлз Дэвис - Blue in Green</rdfs:label>
+  <composedIn rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1959</composedIn>
+  <hasBPM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">60</hasBPM>
+  <hasMode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">minor</hasMode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#track_31">
+  <rdf:type rdf:resource="#Blues"/>
+  <usesInstrument rdf:resource="#electric_guitar"/>
+  <usesInstrument rdf:resource="#vocals"/>
+  <usesInstrument rdf:resource="#drum_kit"/>
+  <usesInstrument rdf:resource="#strings"/>
+  <usesInstrument rdf:resource="#bass_guitar"/>
+  <hasTrait rdf:resource="#guitar_solo"/>
+  <hasTrait rdf:resource="#backbeat"/>
+  <hasTrait rdf:resource="#blue_notes"/>
+  <performedBy rdf:resource="#performer_26"/>
+  <belongsToEra rdf:resource="#postwar"/>
+  <rdfs:label xml:lang="ru">Би Би Кинг - The Thrill Is Gone</rdfs:label>
+  <composedIn rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1969</composedIn>
+  <hasBPM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">92</hasBPM>
+  <hasMode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">minor</hasMode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#performer_26">
+  <rdf:type rdf:resource="#Soloist"/>
+  <rdfs:label xml:lang="ru">Би Би Кинг</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#track_32">
+  <rdf:type rdf:resource="#Blues"/>
+  <usesInstrument rdf:resource="#vocals"/>
+  <usesInstrument rdf:resource="#acoustic_guitar"/>
+  <hasTrait rdf:resource="#twelve_bar"/>
+  <hasTrait rdf:resource="#shuffle"/>
+  <hasTrait rdf:resource="#blue_notes"/>
+  <performedBy rdf:resource="#performer_27"/>
+  <belongsToEra rdf:resource="#early_20th"/>
+  <rdfs:label xml:lang="ru">Роберт Джонсон - Cross Road Blues</rdfs:label>
+  <composedIn rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1936</composedIn>
+  <hasBPM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">100</hasBPM>
+  <hasMode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">major</hasMode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#performer_27">
+  <rdf:type rdf:resource="#Soloist"/>
+  <rdfs:label xml:lang="ru">Роберт Джонсон</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#track_33">
+  <rdf:type rdf:resource="#Blues"/>
+  <usesInstrument rdf:resource="#harmonica"/>
+  <usesInstrument rdf:resource="#electric_guitar"/>
+  <usesInstrument rdf:resource="#vocals"/>
+  <usesInstrument rdf:resource="#drum_kit"/>
+  <usesInstrument rdf:resource="#double_bass"/>
+  <usesInstrument rdf:resource="#piano"/>
+  <hasTrait rdf:resource="#twelve_bar"/>
+  <hasTrait rdf:resource="#call_and_response"/>
+  <hasTrait rdf:resource="#shuffle"/>
+  <hasTrait rdf:resource="#blue_notes"/>
+  <performedBy rdf:resource="#performer_28"/>
+  <belongsToEra rdf:resource="#postwar"/>
+  <rdfs:label xml:lang="ru">Мадди Уотерс - Hoochie Coochie Man</rdfs:label>
+  <composedIn rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1954</composedIn>
+  <hasBPM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">80</hasBPM>
+  <hasMode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">major</hasMode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#performer_28">
+  <rdf:type rdf:resource="#Soloist"/>
+  <rdfs:label xml:lang="ru">Мадди Уотерс</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#track_34">
+  <rdf:type rdf:resource="#Blues"/>
+  <usesInstrument rdf:resource="#electric_guitar"/>
+  <usesInstrument rdf:resource="#vocals"/>
+  <usesInstrument rdf:resource="#drum_kit"/>
+  <usesInstrument rdf:resource="#saxophone"/>
+  <usesInstrument rdf:resource="#bass_guitar"/>
+  <hasTrait rdf:resource="#call_and_response"/>
+  <hasTrait rdf:resource="#shuffle"/>
+  <hasTrait rdf:resource="#blue_notes"/>
+  <performedBy rdf:resource="#performer_29"/>
+  <belongsToEra rdf:resource="#postwar"/>
+  <rdfs:label xml:lang="ru">Джон Ли Хукер - Boom Boom</rdfs:label>
+  <composedIn rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1962</composedIn>
+  <hasBPM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">168</hasBPM>
+  <hasMode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">major</hasMode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#performer_29">
+  <rdf:type rdf:resource="#Soloist"/>
+  <rdfs:label xml:lang="ru">Джон Ли Хукер</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#track_35">
+  <rdf:type rdf:resource="#ClassicRock"/>
+  <usesInstrument rdf:resource="#electric_guitar"/>
+  <usesInstrument rdf:resource="#vocals"/>
+  <usesInstrument rdf:resource="#drum_kit"/>
+  <usesInstrument rdf:resource="#orchestra"/>
+  <usesInstrument rdf:resource="#piano"/>
+  <usesInstrument rdf:resource="#bass_guitar"/>
+  <hasTrait rdf:resource="#verse_chorus"/>
+  <hasTrait rdf:resource="#backbeat"/>
+  <performedBy rdf:resource="#performer_30"/>
+  <belongsToEra rdf:resource="#postwar"/>
+  <rdfs:label xml:lang="ru">The Beatles - Hey Jude</rdfs:label>
+  <composedIn rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1968</composedIn>
+  <hasBPM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">74</hasBPM>
+  <hasMode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">major</hasMode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#performer_30">
+  <rdf:type rdf:resource="#Band"/>
+  <rdfs:label xml:lang="ru">The Beatles</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#track_36">
+  <rdf:type rdf:resource="#ClassicRock"/>
+  <usesInstrument rdf:resource="#electric_guitar"/>
+  <usesInstrument rdf:resource="#vocals"/>
+  <usesInstrument rdf:resource="#drum_kit"/>
+  <usesInstrument rdf:resource="#bass_guitar"/>
+  <usesInstrument rdf:resource="#acoustic_guitar"/>
+  <hasTrait rdf:resource="#verse_chorus"/>
+  <hasTrait rdf:resource="#backbeat"/>
+  <hasTrait rdf:resource="#guitar_solo"/>
+  <performedBy rdf:resource="#performer_31"/>
+  <belongsToEra rdf:resource="#postwar"/>
+  <rdfs:label xml:lang="ru">Eagles - Hotel California</rdfs:label>
+  <composedIn rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1976</composedIn>
+  <hasBPM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">75</hasBPM>
+  <hasMode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">minor</hasMode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#performer_31">
+  <rdf:type rdf:resource="#Band"/>
+  <rdfs:label xml:lang="ru">Eagles</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#track_37">
+  <rdf:type rdf:resource="#ClassicRock"/>
+  <usesInstrument rdf:resource="#electric_guitar"/>
+  <usesInstrument rdf:resource="#vocals"/>
+  <usesInstrument rdf:resource="#drum_kit"/>
+  <usesInstrument rdf:resource="#piano"/>
+  <usesInstrument rdf:resource="#bass_guitar"/>
+  <hasTrait rdf:resource="#wide_dynamics"/>
+  <hasTrait rdf:resource="#guitar_solo"/>
+  <hasTrait rdf:resource="#backbeat"/>
+  <performedBy rdf:resource="#performer_32"/>
+  <belongsToEra rdf:resource="#postwar"/>
+  <rdfs:label xml:lang="ru">Queen - Bohemian Rhapsody</rdfs:label>
+  <composedIn rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1975</composedIn>
+  <hasBPM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">72</hasBPM>
+  <hasMode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">major</hasMode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#performer_32">
+  <rdf:type rdf:resource="#Band"/>
+  <rdfs:label xml:lang="ru">Queen</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#track_38">
+  <rdf:type rdf:resource="#ClassicRock"/>
+  <usesInstrument rdf:resource="#electric_guitar"/>
+  <usesInstrument rdf:resource="#vocals"/>
+  <usesInstrument rdf:resource="#drum_kit"/>
+  <usesInstrument rdf:resource="#distorted_guitar"/>
+  <usesInstrument rdf:resource="#bass_guitar"/>
+  <hasTrait rdf:resource="#verse_chorus"/>
+  <hasTrait rdf:resource="#backbeat"/>
+  <hasTrait rdf:resource="#riff_based"/>
+  <performedBy rdf:resource="#performer_33"/>
+  <belongsToEra rdf:resource="#postwar"/>
+  <rdfs:label xml:lang="ru">The Rolling Stones - (I Can't Get No) Satisfaction</rdfs:label>
+  <composedIn rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1965</composedIn>
+  <hasBPM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">136</hasBPM>
+  <hasMode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">major</hasMode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#performer_33">
+  <rdf:type rdf:resource="#Band"/>
+  <rdfs:label xml:lang="ru">The Rolling Stones</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#track_39">
+  <rdf:type rdf:resource="#HardRock"/>
+  <usesInstrument rdf:resource="#distorted_guitar"/>
+  <usesInstrument rdf:resource="#vocals"/>
+  <usesInstrument rdf:resource="#bass_guitar"/>
+  <usesInstrument rdf:resource="#drum_kit"/>
+  <hasTrait rdf:resource="#backbeat"/>
+  <hasTrait rdf:resource="#power_chords"/>
+  <hasTrait rdf:resource="#verse_chorus"/>
+  <hasTrait rdf:resource="#guitar_solo"/>
+  <hasTrait rdf:resource="#riff_based"/>
+  <performedBy rdf:resource="#performer_34"/>
+  <belongsToEra rdf:resource="#digital_era"/>
+  <rdfs:label xml:lang="ru">AC/DC - Back in Black</rdfs:label>
+  <composedIn rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1980</composedIn>
+  <hasBPM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">94</hasBPM>
+  <hasMode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">major</hasMode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#performer_34">
+  <rdf:type rdf:resource="#Band"/>
+  <rdfs:label xml:lang="ru">AC/DC</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#track_40">
+  <rdf:type rdf:resource="#HardRock"/>
+  <usesInstrument rdf:resource="#vocals"/>
+  <usesInstrument rdf:resource="#drum_kit"/>
+  <usesInstrument rdf:resource="#organ"/>
+  <usesInstrument rdf:resource="#distorted_guitar"/>
+  <usesInstrument rdf:resource="#bass_guitar"/>
+  <hasTrait rdf:resource="#backbeat"/>
+  <hasTrait rdf:resource="#power_chords"/>
+  <hasTrait rdf:resource="#verse_chorus"/>
+  <hasTrait rdf:resource="#guitar_solo"/>
+  <hasTrait rdf:resource="#riff_based"/>
+  <performedBy rdf:resource="#performer_35"/>
+  <belongsToEra rdf:resource="#postwar"/>
+  <rdfs:label xml:lang="ru">Deep Purple - Smoke on the Water</rdfs:label>
+  <composedIn rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1972</composedIn>
+  <hasBPM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">114</hasBPM>
+  <hasMode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">minor</hasMode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#performer_35">
+  <rdf:type rdf:resource="#Band"/>
+  <rdfs:label xml:lang="ru">Deep Purple</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#track_41">
+  <rdf:type rdf:resource="#HardRock"/>
+  <usesInstrument rdf:resource="#distorted_guitar"/>
+  <usesInstrument rdf:resource="#vocals"/>
+  <usesInstrument rdf:resource="#bass_guitar"/>
+  <usesInstrument rdf:resource="#drum_kit"/>
+  <hasTrait rdf:resource="#backbeat"/>
+  <hasTrait rdf:resource="#power_chords"/>
+  <hasTrait rdf:resource="#blue_notes"/>
+  <hasTrait rdf:resource="#riff_based"/>
+  <performedBy rdf:resource="#performer_36"/>
+  <belongsToEra rdf:resource="#postwar"/>
+  <rdfs:label xml:lang="ru">Led Zeppelin - Whole Lotta Love</rdfs:label>
+  <composedIn rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1969</composedIn>
+  <hasBPM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">90</hasBPM>
+  <hasMode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">major</hasMode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#performer_36">
+  <rdf:type rdf:resource="#Band"/>
+  <rdfs:label xml:lang="ru">Led Zeppelin</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#track_42">
+  <rdf:type rdf:resource="#HardRock"/>
+  <usesInstrument rdf:resource="#electric_guitar"/>
+  <usesInstrument rdf:resource="#vocals"/>
+  <usesInstrument rdf:resource="#drum_kit"/>
+  <usesInstrument rdf:resource="#distorted_guitar"/>
+  <usesInstrument rdf:resource="#bass_guitar"/>
+  <hasTrait rdf:resource="#guitar_solo"/>
+  <hasTrait rdf:resource="#backbeat"/>
+  <hasTrait rdf:resource="#verse_chorus"/>
+  <hasTrait rdf:resource="#riff_based"/>
+  <performedBy rdf:resource="#performer_37"/>
+  <belongsToEra rdf:resource="#digital_era"/>
+  <rdfs:label xml:lang="ru">Guns N' Roses - Sweet Child o' Mine</rdfs:label>
+  <composedIn rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1987</composedIn>
+  <hasBPM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">125</hasBPM>
+  <hasMode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">major</hasMode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#performer_37">
+  <rdf:type rdf:resource="#Band"/>
+  <rdfs:label xml:lang="ru">Guns N' Roses</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#track_43">
+  <rdf:type rdf:resource="#HeavyMetal"/>
+  <usesInstrument rdf:resource="#distorted_guitar"/>
+  <usesInstrument rdf:resource="#vocals"/>
+  <usesInstrument rdf:resource="#bass_guitar"/>
+  <usesInstrument rdf:resource="#drum_kit"/>
+  <hasTrait rdf:resource="#power_chords"/>
+  <hasTrait rdf:resource="#guitar_solo"/>
+  <hasTrait rdf:resource="#palm_muting"/>
+  <hasTrait rdf:resource="#double_bass_drum"/>
+  <hasTrait rdf:resource="#riff_based"/>
+  <performedBy rdf:resource="#performer_38"/>
+  <belongsToEra rdf:resource="#digital_era"/>
+  <rdfs:label xml:lang="ru">Metallica - Master of Puppets</rdfs:label>
+  <composedIn rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1986</composedIn>
+  <hasBPM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">212</hasBPM>
+  <hasMode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">minor</hasMode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#performer_38">
+  <rdf:type rdf:resource="#Band"/>
+  <rdfs:label xml:lang="ru">Metallica</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#track_44">
+  <rdf:type rdf:resource="#HeavyMetal"/>
+  <usesInstrument rdf:resource="#distorted_guitar"/>
+  <usesInstrument rdf:resource="#vocals"/>
+  <usesInstrument rdf:resource="#bass_guitar"/>
+  <usesInstrument rdf:resource="#drum_kit"/>
+  <hasTrait rdf:resource="#gallop_rhythm"/>
+  <hasTrait rdf:resource="#guitar_solo"/>
+  <hasTrait rdf:resource="#power_chords"/>
+  <hasTrait rdf:resource="#riff_based"/>
+  <performedBy rdf:resource="#performer_39"/>
+  <belongsToEra rdf:resource="#digital_era"/>
+  <rdfs:label xml:lang="ru">Iron Maiden - The Trooper</rdfs:label>
+  <composedIn rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1983</composedIn>
+  <hasBPM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">160</hasBPM>
+  <hasMode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">minor</hasMode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#performer_39">
+  <rdf:type rdf:resource="#Band"/>
+  <rdfs:label xml:lang="ru">Iron Maiden</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#track_45">
+  <rdf:type rdf:resource="#HeavyMetal"/>
+  <usesInstrument rdf:resource="#distorted_guitar"/>
+  <usesInstrument rdf:resource="#vocals"/>
+  <usesInstrument rdf:resource="#bass_guitar"/>
+  <usesInstrument rdf:resource="#drum_kit"/>
+  <hasTrait rdf:resource="#guitar_solo"/>
+  <hasTrait rdf:resource="#power_chords"/>
+  <hasTrait rdf:resource="#riff_based"/>
+  <performedBy rdf:resource="#performer_40"/>
+  <belongsToEra rdf:resource="#postwar"/>
+  <rdfs:label xml:lang="ru">Black Sabbath - Paranoid</rdfs:label>
+  <composedIn rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1970</composedIn>
+  <hasBPM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">163</hasBPM>
+  <hasMode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">minor</hasMode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#performer_40">
+  <rdf:type rdf:resource="#Band"/>
+  <rdfs:label xml:lang="ru">Black Sabbath</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#track_46">
+  <rdf:type rdf:resource="#HeavyMetal"/>
+  <usesInstrument rdf:resource="#distorted_guitar"/>
+  <usesInstrument rdf:resource="#vocals"/>
+  <usesInstrument rdf:resource="#bass_guitar"/>
+  <usesInstrument rdf:resource="#drum_kit"/>
+  <hasTrait rdf:resource="#palm_muting"/>
+  <hasTrait rdf:resource="#power_chords"/>
+  <hasTrait rdf:resource="#double_bass_drum"/>
+  <hasTrait rdf:resource="#riff_based"/>
+  <performedBy rdf:resource="#performer_41"/>
+  <belongsToEra rdf:resource="#digital_era"/>
+  <rdfs:label xml:lang="ru">Slayer - Raining Blood</rdfs:label>
+  <composedIn rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1986</composedIn>
+  <hasBPM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">240</hasBPM>
+  <hasMode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">minor</hasMode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#performer_41">
+  <rdf:type rdf:resource="#Band"/>
+  <rdfs:label xml:lang="ru">Slayer</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#track_47">
+  <rdf:type rdf:resource="#Pop"/>
+  <usesInstrument rdf:resource="#drum_machine"/>
+  <usesInstrument rdf:resource="#vocals"/>
+  <usesInstrument rdf:resource="#synthesizer"/>
+  <usesInstrument rdf:resource="#strings"/>
+  <usesInstrument rdf:resource="#bass_guitar"/>
+  <hasTrait rdf:resource="#verse_chorus"/>
+  <hasTrait rdf:resource="#hook"/>
+  <hasTrait rdf:resource="#backbeat"/>
+  <performedBy rdf:resource="#performer_42"/>
+  <belongsToEra rdf:resource="#digital_era"/>
+  <rdfs:label xml:lang="ru">Майкл Джексон - Billie Jean</rdfs:label>
+  <composedIn rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1982</composedIn>
+  <hasBPM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">117</hasBPM>
+  <hasMode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">minor</hasMode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#performer_42">
+  <rdf:type rdf:resource="#Soloist"/>
+  <rdfs:label xml:lang="ru">Майкл Джексон</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#track_48">
+  <rdf:type rdf:resource="#Pop"/>
+  <usesInstrument rdf:resource="#choir"/>
+  <usesInstrument rdf:resource="#vocals"/>
+  <usesInstrument rdf:resource="#synthesizer"/>
+  <usesInstrument rdf:resource="#drum_kit"/>
+  <usesInstrument rdf:resource="#bass_guitar"/>
+  <hasTrait rdf:resource="#verse_chorus"/>
+  <hasTrait rdf:resource="#hook"/>
+  <hasTrait rdf:resource="#backbeat"/>
+  <performedBy rdf:resource="#performer_43"/>
+  <belongsToEra rdf:resource="#digital_era"/>
+  <rdfs:label xml:lang="ru">Мадонна - Like a Prayer</rdfs:label>
+  <composedIn rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1989</composedIn>
+  <hasBPM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">111</hasBPM>
+  <hasMode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">major</hasMode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#performer_43">
+  <rdf:type rdf:resource="#Soloist"/>
+  <rdfs:label xml:lang="ru">Мадонна</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#track_49">
+  <rdf:type rdf:resource="#Pop"/>
+  <usesInstrument rdf:resource="#vocals"/>
+  <usesInstrument rdf:resource="#drum_kit"/>
+  <usesInstrument rdf:resource="#strings"/>
+  <usesInstrument rdf:resource="#piano"/>
+  <usesInstrument rdf:resource="#bass_guitar"/>
+  <hasTrait rdf:resource="#verse_chorus"/>
+  <hasTrait rdf:resource="#hook"/>
+  <hasTrait rdf:resource="#backbeat"/>
+  <performedBy rdf:resource="#performer_44"/>
+  <belongsToEra rdf:resource="#postwar"/>
+  <rdfs:label xml:lang="ru">ABBA - Dancing Queen</rdfs:label>
+  <composedIn rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1976</composedIn>
+  <hasBPM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">101</hasBPM>
+  <hasMode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">major</hasMode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#performer_44">
+  <rdf:type rdf:resource="#Band"/>
+  <rdfs:label xml:lang="ru">ABBA</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#track_50">
+  <rdf:type rdf:resource="#Pop"/>
+  <usesInstrument rdf:resource="#vocals"/>
+  <usesInstrument rdf:resource="#drum_kit"/>
+  <usesInstrument rdf:resource="#piano"/>
+  <usesInstrument rdf:resource="#bass_guitar"/>
+  <usesInstrument rdf:resource="#acoustic_guitar"/>
+  <hasTrait rdf:resource="#verse_chorus"/>
+  <hasTrait rdf:resource="#hook"/>
+  <hasTrait rdf:resource="#backbeat"/>
+  <performedBy rdf:resource="#performer_45"/>
+  <belongsToEra rdf:resource="#digital_era"/>
+  <rdfs:label xml:lang="ru">Адель - Rolling in the Deep</rdfs:label>
+  <composedIn rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2010</composedIn>
+  <hasBPM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">105</hasBPM>
+  <hasMode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">minor</hasMode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#performer_45">
+  <rdf:type rdf:resource="#Soloist"/>
+  <rdfs:label xml:lang="ru">Адель</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#track_51">
+  <rdf:type rdf:resource="#Pop"/>
+  <usesInstrument rdf:resource="#drum_machine"/>
+  <usesInstrument rdf:resource="#vocals"/>
+  <usesInstrument rdf:resource="#synthesizer"/>
+  <usesInstrument rdf:resource="#brass_section"/>
+  <hasTrait rdf:resource="#verse_chorus"/>
+  <hasTrait rdf:resource="#hook"/>
+  <hasTrait rdf:resource="#backbeat"/>
+  <performedBy rdf:resource="#performer_46"/>
+  <belongsToEra rdf:resource="#digital_era"/>
+  <rdfs:label xml:lang="ru">Тейлор Свифт - Shake It Off</rdfs:label>
+  <composedIn rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2014</composedIn>
+  <hasBPM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">160</hasBPM>
+  <hasMode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">major</hasMode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#performer_46">
+  <rdf:type rdf:resource="#Soloist"/>
+  <rdfs:label xml:lang="ru">Тейлор Свифт</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#track_52">
+  <rdf:type rdf:resource="#Pop"/>
+  <usesInstrument rdf:resource="#drum_machine"/>
+  <usesInstrument rdf:resource="#vocals"/>
+  <usesInstrument rdf:resource="#synthesizer"/>
+  <usesInstrument rdf:resource="#acoustic_guitar"/>
+  <hasTrait rdf:resource="#verse_chorus"/>
+  <hasTrait rdf:resource="#hook"/>
+  <hasTrait rdf:resource="#syncopation"/>
+  <performedBy rdf:resource="#performer_47"/>
+  <belongsToEra rdf:resource="#digital_era"/>
+  <rdfs:label xml:lang="ru">Эд Ширан - Shape of You</rdfs:label>
+  <composedIn rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2017</composedIn>
+  <hasBPM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">96</hasBPM>
+  <hasMode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">minor</hasMode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#performer_47">
+  <rdf:type rdf:resource="#Soloist"/>
+  <rdfs:label xml:lang="ru">Эд Ширан</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#track_53">
+  <rdf:type rdf:resource="#House"/>
+  <usesInstrument rdf:resource="#drum_machine"/>
+  <usesInstrument rdf:resource="#vocals"/>
+  <usesInstrument rdf:resource="#synthesizer"/>
+  <hasTrait rdf:resource="#sampling"/>
+  <hasTrait rdf:resource="#four_on_floor"/>
+  <hasTrait rdf:resource="#repetition"/>
+  <performedBy rdf:resource="#performer_48"/>
+  <belongsToEra rdf:resource="#digital_era"/>
+  <rdfs:label xml:lang="ru">Daft Punk - Around the World</rdfs:label>
+  <composedIn rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1997</composedIn>
+  <hasBPM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">121</hasBPM>
+  <hasMode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">minor</hasMode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#performer_48">
+  <rdf:type rdf:resource="#Band"/>
+  <rdfs:label xml:lang="ru">Daft Punk</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#track_54">
+  <rdf:type rdf:resource="#House"/>
+  <usesInstrument rdf:resource="#drum_machine"/>
+  <usesInstrument rdf:resource="#vocals"/>
+  <usesInstrument rdf:resource="#synthesizer"/>
+  <hasTrait rdf:resource="#four_on_floor"/>
+  <hasTrait rdf:resource="#repetition"/>
+  <performedBy rdf:resource="#performer_49"/>
+  <belongsToEra rdf:resource="#digital_era"/>
+  <rdfs:label xml:lang="ru">Frankie Knuckles - Your Love</rdfs:label>
+  <composedIn rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1987</composedIn>
+  <hasBPM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">120</hasBPM>
+  <hasMode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">minor</hasMode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#performer_49">
+  <rdf:type rdf:resource="#Soloist"/>
+  <rdfs:label xml:lang="ru">Frankie Knuckles</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#track_55">
+  <rdf:type rdf:resource="#House"/>
+  <usesInstrument rdf:resource="#drum_machine"/>
+  <usesInstrument rdf:resource="#vocals"/>
+  <usesInstrument rdf:resource="#synthesizer"/>
+  <usesInstrument rdf:resource="#sampler"/>
+  <hasTrait rdf:resource="#sampling"/>
+  <hasTrait rdf:resource="#four_on_floor"/>
+  <hasTrait rdf:resource="#repetition"/>
+  <performedBy rdf:resource="#performer_50"/>
+  <belongsToEra rdf:resource="#digital_era"/>
+  <rdfs:label xml:lang="ru">Stardust - Music Sounds Better with You</rdfs:label>
+  <composedIn rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1998</composedIn>
+  <hasBPM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">124</hasBPM>
+  <hasMode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">major</hasMode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#performer_50">
+  <rdf:type rdf:resource="#Band"/>
+  <rdfs:label xml:lang="ru">Stardust</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#track_56">
+  <rdf:type rdf:resource="#Techno"/>
+  <usesInstrument rdf:resource="#drum_machine"/>
+  <usesInstrument rdf:resource="#synthesizer"/>
+  <hasTrait rdf:resource="#four_on_floor"/>
+  <hasTrait rdf:resource="#repetition"/>
+  <performedBy rdf:resource="#performer_51"/>
+  <belongsToEra rdf:resource="#digital_era"/>
+  <rdfs:label xml:lang="ru">Jeff Mills - The Bells</rdfs:label>
+  <composedIn rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1996</composedIn>
+  <hasBPM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">140</hasBPM>
+  <hasMode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">minor</hasMode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#performer_51">
+  <rdf:type rdf:resource="#Soloist"/>
+  <rdfs:label xml:lang="ru">Jeff Mills</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#track_57">
+  <rdf:type rdf:resource="#Techno"/>
+  <usesInstrument rdf:resource="#drum_machine"/>
+  <usesInstrument rdf:resource="#vocals"/>
+  <usesInstrument rdf:resource="#synthesizer"/>
+  <hasTrait rdf:resource="#long_build"/>
+  <hasTrait rdf:resource="#four_on_floor"/>
+  <hasTrait rdf:resource="#repetition"/>
+  <performedBy rdf:resource="#performer_52"/>
+  <belongsToEra rdf:resource="#digital_era"/>
+  <rdfs:label xml:lang="ru">Underworld - Born Slippy .NUXX</rdfs:label>
+  <composedIn rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1995</composedIn>
+  <hasBPM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">136</hasBPM>
+  <hasMode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">minor</hasMode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#performer_52">
+  <rdf:type rdf:resource="#Band"/>
+  <rdfs:label xml:lang="ru">Underworld</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#track_58">
+  <rdf:type rdf:resource="#Techno"/>
+  <usesInstrument rdf:resource="#drum_machine"/>
+  <usesInstrument rdf:resource="#piano"/>
+  <usesInstrument rdf:resource="#synthesizer"/>
+  <hasTrait rdf:resource="#four_on_floor"/>
+  <hasTrait rdf:resource="#syncopation"/>
+  <hasTrait rdf:resource="#repetition"/>
+  <performedBy rdf:resource="#performer_53"/>
+  <belongsToEra rdf:resource="#digital_era"/>
+  <rdfs:label xml:lang="ru">Derrick May - Strings of Life</rdfs:label>
+  <composedIn rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1987</composedIn>
+  <hasBPM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">125</hasBPM>
+  <hasMode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">minor</hasMode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#performer_53">
+  <rdf:type rdf:resource="#Soloist"/>
+  <rdfs:label xml:lang="ru">Derrick May</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#track_59">
+  <rdf:type rdf:resource="#Ambient"/>
+  <usesInstrument rdf:resource="#synthesizer"/>
+  <hasTrait rdf:resource="#sustained_pads"/>
+  <hasTrait rdf:resource="#drone"/>
+  <hasTrait rdf:resource="#no_pulse"/>
+  <performedBy rdf:resource="#performer_54"/>
+  <belongsToEra rdf:resource="#digital_era"/>
+  <rdfs:label xml:lang="ru">Брайан Ино - An Ending (Ascent)</rdfs:label>
+  <composedIn rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1983</composedIn>
+  <hasBPM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">60</hasBPM>
+  <hasMode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">major</hasMode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#performer_54">
+  <rdf:type rdf:resource="#Soloist"/>
+  <rdfs:label xml:lang="ru">Брайан Ино</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#track_60">
+  <rdf:type rdf:resource="#Ambient"/>
+  <usesInstrument rdf:resource="#piano"/>
+  <usesInstrument rdf:resource="#synthesizer"/>
+  <hasTrait rdf:resource="#sustained_pads"/>
+  <hasTrait rdf:resource="#no_pulse"/>
+  <hasTrait rdf:resource="#repetition"/>
+  <performedBy rdf:resource="#performer_54"/>
+  <belongsToEra rdf:resource="#postwar"/>
+  <rdfs:label xml:lang="ru">Брайан Ино - 1/1 (Music for Airports)</rdfs:label>
+  <composedIn rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1978</composedIn>
+  <hasBPM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">60</hasBPM>
+  <hasMode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">major</hasMode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#track_61">
+  <rdf:type rdf:resource="#Ambient"/>
+  <usesInstrument rdf:resource="#synthesizer"/>
+  <hasTrait rdf:resource="#sustained_pads"/>
+  <hasTrait rdf:resource="#drone"/>
+  <hasTrait rdf:resource="#no_pulse"/>
+  <performedBy rdf:resource="#performer_55"/>
+  <belongsToEra rdf:resource="#digital_era"/>
+  <rdfs:label xml:lang="ru">Aphex Twin - #3 (Rhubarb)</rdfs:label>
+  <composedIn rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1994</composedIn>
+  <hasBPM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">60</hasBPM>
+  <hasMode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">major</hasMode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#performer_55">
+  <rdf:type rdf:resource="#Soloist"/>
+  <rdfs:label xml:lang="ru">Aphex Twin</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#track_62">
+  <rdf:type rdf:resource="#DrumAndBass"/>
+  <usesInstrument rdf:resource="#drum_machine"/>
+  <usesInstrument rdf:resource="#vocals"/>
+  <usesInstrument rdf:resource="#synthesizer"/>
+  <usesInstrument rdf:resource="#sampler"/>
+  <hasTrait rdf:resource="#breakbeat"/>
+  <hasTrait rdf:resource="#sub_bass"/>
+  <hasTrait rdf:resource="#sampling"/>
+  <performedBy rdf:resource="#performer_56"/>
+  <belongsToEra rdf:resource="#digital_era"/>
+  <rdfs:label xml:lang="ru">Goldie - Inner City Life</rdfs:label>
+  <composedIn rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1994</composedIn>
+  <hasBPM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">164</hasBPM>
+  <hasMode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">minor</hasMode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#performer_56">
+  <rdf:type rdf:resource="#Soloist"/>
+  <rdfs:label xml:lang="ru">Goldie</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#track_63">
+  <rdf:type rdf:resource="#DrumAndBass"/>
+  <usesInstrument rdf:resource="#drum_machine"/>
+  <usesInstrument rdf:resource="#vocals"/>
+  <usesInstrument rdf:resource="#synthesizer"/>
+  <usesInstrument rdf:resource="#sampler"/>
+  <hasTrait rdf:resource="#breakbeat"/>
+  <hasTrait rdf:resource="#sub_bass"/>
+  <performedBy rdf:resource="#performer_57"/>
+  <belongsToEra rdf:resource="#digital_era"/>
+  <rdfs:label xml:lang="ru">Pendulum - Tarantula</rdfs:label>
+  <composedIn rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2006</composedIn>
+  <hasBPM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">174</hasBPM>
+  <hasMode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">minor</hasMode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#performer_57">
+  <rdf:type rdf:resource="#Band"/>
+  <rdfs:label xml:lang="ru">Pendulum</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#track_64">
+  <rdf:type rdf:resource="#DrumAndBass"/>
+  <usesInstrument rdf:resource="#double_bass"/>
+  <usesInstrument rdf:resource="#synthesizer"/>
+  <usesInstrument rdf:resource="#sampler"/>
+  <usesInstrument rdf:resource="#drum_machine"/>
+  <hasTrait rdf:resource="#breakbeat"/>
+  <hasTrait rdf:resource="#sub_bass"/>
+  <hasTrait rdf:resource="#sampling"/>
+  <performedBy rdf:resource="#performer_58"/>
+  <belongsToEra rdf:resource="#digital_era"/>
+  <rdfs:label xml:lang="ru">Roni Size - Brown Paper Bag</rdfs:label>
+  <composedIn rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1997</composedIn>
+  <hasBPM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">172</hasBPM>
+  <hasMode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">minor</hasMode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#performer_58">
+  <rdf:type rdf:resource="#Soloist"/>
+  <rdfs:label xml:lang="ru">Roni Size</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#track_65">
+  <rdf:type rdf:resource="#HipHop"/>
+  <usesInstrument rdf:resource="#drum_machine"/>
+  <usesInstrument rdf:resource="#piano"/>
+  <usesInstrument rdf:resource="#rap_vocals"/>
+  <usesInstrument rdf:resource="#synthesizer"/>
+  <hasTrait rdf:resource="#backbeat"/>
+  <hasTrait rdf:resource="#rap_flow"/>
+  <hasTrait rdf:resource="#repetition"/>
+  <performedBy rdf:resource="#performer_59"/>
+  <belongsToEra rdf:resource="#digital_era"/>
+  <rdfs:label xml:lang="ru">Dr. Dre feat. Snoop Dogg - Still D.R.E.</rdfs:label>
+  <composedIn rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1999</composedIn>
+  <hasBPM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">93</hasBPM>
+  <hasMode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">minor</hasMode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#performer_59">
+  <rdf:type rdf:resource="#Soloist"/>
+  <rdfs:label xml:lang="ru">Dr. Dre feat. Snoop Dogg</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#track_66">
+  <rdf:type rdf:resource="#HipHop"/>
+  <usesInstrument rdf:resource="#drum_machine"/>
+  <usesInstrument rdf:resource="#distorted_guitar"/>
+  <usesInstrument rdf:resource="#piano"/>
+  <usesInstrument rdf:resource="#rap_vocals"/>
+  <usesInstrument rdf:resource="#bass_guitar"/>
+  <hasTrait rdf:resource="#hook"/>
+  <hasTrait rdf:resource="#backbeat"/>
+  <hasTrait rdf:resource="#rap_flow"/>
+  <performedBy rdf:resource="#performer_60"/>
+  <belongsToEra rdf:resource="#digital_era"/>
+  <rdfs:label xml:lang="ru">Eminem - Lose Yourself</rdfs:label>
+  <composedIn rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2002</composedIn>
+  <hasBPM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">86</hasBPM>
+  <hasMode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">minor</hasMode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#performer_60">
+  <rdf:type rdf:resource="#Soloist"/>
+  <rdfs:label xml:lang="ru">Eminem</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#track_67">
+  <rdf:type rdf:resource="#HipHop"/>
+  <usesInstrument rdf:resource="#drum_machine"/>
+  <usesInstrument rdf:resource="#synthesizer"/>
+  <usesInstrument rdf:resource="#piano"/>
+  <usesInstrument rdf:resource="#rap_vocals"/>
+  <usesInstrument rdf:resource="#sampler"/>
+  <hasTrait rdf:resource="#backbeat"/>
+  <hasTrait rdf:resource="#rap_flow"/>
+  <hasTrait rdf:resource="#sampling"/>
+  <performedBy rdf:resource="#performer_61"/>
+  <belongsToEra rdf:resource="#digital_era"/>
+  <rdfs:label xml:lang="ru">2Pac feat. Dr. Dre - California Love</rdfs:label>
+  <composedIn rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1995</composedIn>
+  <hasBPM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">92</hasBPM>
+  <hasMode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">major</hasMode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#performer_61">
+  <rdf:type rdf:resource="#Soloist"/>
+  <rdfs:label xml:lang="ru">2Pac feat. Dr. Dre</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#track_68">
+  <rdf:type rdf:resource="#HipHop"/>
+  <usesInstrument rdf:resource="#drum_machine"/>
+  <usesInstrument rdf:resource="#double_bass"/>
+  <usesInstrument rdf:resource="#piano"/>
+  <usesInstrument rdf:resource="#rap_vocals"/>
+  <usesInstrument rdf:resource="#sampler"/>
+  <hasTrait rdf:resource="#rap_flow"/>
+  <hasTrait rdf:resource="#sampling"/>
+  <hasTrait rdf:resource="#boom_bap"/>
+  <performedBy rdf:resource="#performer_62"/>
+  <belongsToEra rdf:resource="#digital_era"/>
+  <rdfs:label xml:lang="ru">Nas - N.Y. State of Mind</rdfs:label>
+  <composedIn rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1994</composedIn>
+  <hasBPM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">84</hasBPM>
+  <hasMode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">minor</hasMode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#performer_62">
+  <rdf:type rdf:resource="#Soloist"/>
+  <rdfs:label xml:lang="ru">Nas</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#track_69">
+  <rdf:type rdf:resource="#HipHop"/>
+  <usesInstrument rdf:resource="#drum_machine"/>
+  <usesInstrument rdf:resource="#piano"/>
+  <usesInstrument rdf:resource="#rap_vocals"/>
+  <usesInstrument rdf:resource="#synthesizer"/>
+  <hasTrait rdf:resource="#rap_flow"/>
+  <hasTrait rdf:resource="#repetition"/>
+  <performedBy rdf:resource="#performer_63"/>
+  <belongsToEra rdf:resource="#digital_era"/>
+  <rdfs:label xml:lang="ru">Kendrick Lamar - HUMBLE.</rdfs:label>
+  <composedIn rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2017</composedIn>
+  <hasBPM rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">75</hasBPM>
+  <hasMode rdf:datatype="http://www.w3.org/2001/XMLSchema#string">minor</hasMode>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#performer_63">
+  <rdf:type rdf:resource="#Soloist"/>
+  <rdfs:label xml:lang="ru">Kendrick Lamar</rdfs:label>
+</owl:NamedIndividual>
+
+<swrl:Variable rdf:about="urn:swrl#t"/>
+
+<swrl:Variable rdf:about="urn:swrl#i"/>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#Track"/>
+          <swrl:argument1 rdf:resource="urn:swrl#t"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:IndividualPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#usesInstrument"/>
+              <swrl:argument1 rdf:resource="urn:swrl#t"/>
+              <swrl:argument2 rdf:resource="urn:swrl#i"/>
+            </swrl:IndividualPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:ClassAtom>
+                  <swrl:classPredicate rdf:resource="#ElectronicInstrument"/>
+                  <swrl:argument1 rdf:resource="urn:swrl#i"/>
+                </swrl:ClassAtom>
+              </rdf:first>
+              <rdf:rest>
+                <rdf:Description>
+                  <rdf:first>
+                    <swrl:IndividualPropertyAtom>
+                      <swrl:propertyPredicate rdf:resource="#hasTrait"/>
+                      <swrl:argument1 rdf:resource="urn:swrl#t"/>
+                      <swrl:argument2 rdf:resource="#four_on_floor"/>
+                    </swrl:IndividualPropertyAtom>
+                  </rdf:first>
+                  <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                </rdf:Description>
+              </rdf:rest>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#DanceTrack"/>
+          <swrl:argument1 rdf:resource="urn:swrl#t"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+</swrl:Imp>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#OrchestraPerformer"/>
+    <rdf:Description rdf:about="#Band"/>
+    <rdf:Description rdf:about="#Soloist"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#House"/>
+    <rdf:Description rdf:about="#Techno"/>
+    <rdf:Description rdf:about="#Ambient"/>
+    <rdf:Description rdf:about="#DrumAndBass"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#ClassicRock"/>
+    <rdf:Description rdf:about="#HardRock"/>
+    <rdf:Description rdf:about="#HeavyMetal"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#Swing"/>
+    <rdf:Description rdf:about="#Bebop"/>
+    <rdf:Description rdf:about="#CoolJazz"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#Jazz"/>
+    <rdf:Description rdf:about="#Blues"/>
+    <rdf:Description rdf:about="#Rock"/>
+    <rdf:Description rdf:about="#Pop"/>
+    <rdf:Description rdf:about="#Electronic"/>
+    <rdf:Description rdf:about="#HipHop"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#Baroque"/>
+    <rdf:Description rdf:about="#Classicism"/>
+    <rdf:Description rdf:about="#Romanticism"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+
+</rdf:RDF>

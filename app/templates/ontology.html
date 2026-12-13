@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block body %}
+<h1>Онтология предметной области</h1>
+<p class="lead">OWL 2, построена средствами Owlready2 из базы знаний и каталога; рассуждатель HermiT.
+  Файл открывается в Protégé: <a href="{{ url_for('onto_file') }}">music.owl</a>.</p>
+<div class="card kpi">
+  {% for k, v in s.stats.items() %}<div><b>{{ v }}</b><span>{{ k }}</span></div>{% endfor %}
+  <div><b>{{ '%.1f'|format(s.reason_s) }} с</b><span>работа HermiT</span></div>
+</div>
+<div class="grid2">
+  <div class="card">
+    <h2>Иерархия классов</h2>
+    <div class="onto-tree">
+    {% for depth, cname, label, n in s.tree %}
+      <div style="padding-left: {{ depth * 18 }}px">{{ label }} <span class="small muted">({{ cname }}{% if n %}, экз.: {{ n }}{% endif %})</span></div>
+    {% endfor %}
+    </div>
+  </div>
+  <div>
+    <div class="card">
+      <h2>Выводы рассуждателя</h2>
+      <p class="small muted">Определённые классы (эквивалентности OWL и SWRL-правило). Принадлежность
+        к ним в онтологии не утверждалась - её вывел HermiT.</p>
+      {% for cname, items in s.defined.items() %}
+        <details><summary><b>{{ s.defined_ru[cname] }}</b> - {{ items|length }}</summary>
+          <ul class="small">{% for i in items %}<li>{{ i }}</li>{% endfor %}</ul></details>
+      {% endfor %}
+    </div>
+    <div class="card">
+      <h2>Контроль непротиворечивости</h2>
+      <p>Произведение, объявленное одновременно «барокко» и «хэви-метал» (непересекающиеся классы):
+        {% if s.inconsistent_detected %}<span class="tag ok">противоречие обнаружено</span>{% else %}<span class="tag bad">не обнаружено</span>{% endif %}</p>
+    </div>
+  </div>
+</div>
+{% endblock %}

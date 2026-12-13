@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block body %}
+<h1>Эксперименты</h1>
+{% if not r %}
+  <div class="card">Результатов нет. Запустите <code>python -m experiments.run_experiments</code>.</div>
+{% else %}
+<p class="lead">Получено скриптом experiments/run_experiments.py.</p>
+<div class="grid2">
+  <div class="card">
+    <h2>Точность на полных описаниях</h2>
+    <table><tr><th>Метод</th><th class="num">Каталог top-1</th><th class="num">Контроль top-1</th><th class="num">Каталог top-3</th></tr>
+    {% for m, title in [('rules','Правила'),('ml','Случайный лес'),('hybrid','Гибрид')] %}
+      <tr><td>{{ title }}</td><td class="num">{{ '%.1f'|format(r.accuracy_catalog[m].top1*100) }}</td>
+        <td class="num">{{ '%.1f'|format(r.accuracy_control[m].top1*100) }}</td>
+        <td class="num">{{ '%.1f'|format(r.accuracy_catalog[m].top3*100) }}</td></tr>
+    {% endfor %}</table>
+    <h3>Ошибки правил на каталоге</h3>
+    <ul class="small">{% for e in r.rule_errors_catalog %}<li>{{ e.track }}: эталон «{{ gname(e.truth) }}», ответ «{{ gname(e.pred) }}»</li>{% endfor %}</ul>
+  </div>
+  <div class="card">
+    <h2>Прямой и обратный вывод</h2>
+    <table>
+      <tr><th>Режим</th><th class="num">Проверено правил</th><th class="num">Время, мс</th></tr>
+      <tr><td>Обратный, все жанры</td><td class="num">{{ '%.0f'|format(r.inference.rule_checks_mean.backward_all) }}</td><td class="num">{{ '%.2f'|format(r.inference.time_ms_mean.backward_all) }}</td></tr>
+      <tr><td>Прямой</td><td class="num">{{ '%.0f'|format(r.inference.rule_checks_mean.forward_all) }}</td><td class="num">{{ '%.2f'|format(r.inference.time_ms_mean.forward_all) }}</td></tr>
+      <tr><td>Обратный, одна гипотеза</td><td class="num">{{ '%.1f'|format(r.inference.rule_checks_mean.backward_one) }}</td><td class="num">{{ '%.2f'|format(r.inference.time_ms_mean.backward_one) }}</td></tr>
+    </table>
+    <p class="small muted">Всего правил: {{ r.inference.total_rules }}. Совпадение результатов прямого и обратного вывода: {{ '%.0f'|format(r.inference.agreement*100) }} %.</p>
+  </div>
+</div>
+<div class="grid2">
+  <div class="card"><h2>Устойчивость к неполным данным</h2><img class="fig" src="{{ url_for('figure', name='robustness.png') }}"></div>
+  <div class="card"><h2>Сравнение моделей ML</h2><img class="fig" src="{{ url_for('figure', name='ml_models.png') }}"></div>
+  <div class="card"><h2>Важность признаков</h2><img class="fig" src="{{ url_for('figure', name='feature_importance.png') }}"></div>
+  <div class="card"><h2>Матрица ошибок правил</h2><img class="fig" src="{{ url_for('figure', name='confusion_rules.png') }}"></div>
+</div>
+{% endif %}
+{% endblock %}

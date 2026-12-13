@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block body %}
+<h1>Каталог произведений</h1>
+<p class="lead">69 произведений каталога (по ним приобретались знания) и 33 произведения контрольной выборки
+  (добавлены после фиксации правил). Значения признаков приближённые.</p>
+<div class="card kpi">
+  <div><b>{{ '%.1f'|format(acc.rules*100) }} %</b><span>точность правил</span></div>
+  <div><b>{{ '%.1f'|format(acc.ml*100) }} %</b><span>точность случайного леса</span></div>
+  <div><b>{{ '%.1f'|format(acc.hybrid*100) }} %</b><span>точность гибрида</span></div>
+  <div><b>{{ rows|length }}</b><span>произведений</span></div>
+</div>
+<div class="card">
+<table>
+  <tr><th>№</th><th>Произведение</th><th>Год</th><th>Набор</th><th>Эталон</th><th>Правила</th><th>ML</th><th>Гибрид</th></tr>
+  {% for r in rows %}
+  <tr>
+    <td>{{ r.t.id }}</td>
+    <td><a href="{{ url_for('index', track=r.t.id) }}">{{ r.t.artist }} - {{ r.t.title }}</a></td>
+    <td>{{ r.t.case.year }}</td>
+    <td class="small muted">{{ r.set }}</td>
+    <td>{{ gname(r.t.genre) }}</td>
+    {% for k in ('rules', 'ml', 'hybrid') %}
+      <td class="{{ 'ok' if r[k][0] == r.t.genre else 'bad' }}">{{ gname(r[k][0]) }} <span class="small muted">{{ '%.2f'|format(r[k][1]) }}</span></td>
+    {% endfor %}
+  </tr>
+  {% endfor %}
+</table>
+</div>
+{% endblock %}

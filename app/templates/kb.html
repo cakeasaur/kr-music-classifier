@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block body %}
+<h1>База правил</h1>
+<p class="lead">Продукционные правила с коэффициентами уверенности. Отрицательный КУ - свидетельство против заключения.</p>
+<div class="card kpi">
+  <div><b>{{ rules|length }}</b><span>правил</span></div>
+  <div><b>{{ rules|selectattr('cf', 'lt', 0)|list|length }}</b><span>правил-опровержений</span></div>
+  <div><b>{% if problems %}{{ problems|length }}{% else %}0{% endif %}</b><span>ошибок самопроверки</span></div>
+</div>
+<div class="card">
+<table>
+  <tr><th>Ид</th><th>Заключение</th><th class="num">КУ</th><th>Формулировка</th></tr>
+  {% for r in rules %}
+  <tr><td>{{ r.id }}</td><td>{{ r.conclusion }}</td>
+    <td class="num {{ 'bad' if r.cf < 0 }}">{{ '%.2f'|format(r.cf) }}</td><td>{{ r.text }}</td></tr>
+  {% endfor %}
+</table>
+</div>
+{% endblock %}
