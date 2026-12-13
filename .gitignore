@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+
+# пересобираются: python -m app.ml
+models/
+data/synthetic_train.csv
+
+# служебное
+docs/zapiska.pdf
+docs/~$*
+commits_log.txt
