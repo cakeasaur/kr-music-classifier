@@ -1,0 +1,70 @@
+id,title,artist,year,genre,bpm,mode,duration_s,energy,acousticness,instruments,traits,performer
+1,"Бранденбургский концерт № 3, ч. 1",И. С. Бах,1721,baroque,100,major,600,0.45,0.98,strings;harpsichord,counterpoint;basso_continuo;terraced_dynamics;steady_pulse,composer
+2,"Времена года. Весна, ч. 1",А. Вивальди,1725,baroque,104,major,210,0.5,0.98,strings;harpsichord,basso_continuo;terraced_dynamics;steady_pulse,composer
+3,Токката и фуга ре минор,И. С. Бах,1708,baroque,70,minor,540,0.6,0.97,organ,counterpoint;rubato,composer
+4,Аллилуйя (оратория «Мессия»),Г. Ф. Гендель,1741,baroque,92,major,240,0.6,0.95,strings;choir;trumpet,counterpoint;basso_continuo;terraced_dynamics,composer
+5,Канон ре мажор,И. Пахельбель,1680,baroque,60,major,300,0.2,0.99,strings;harpsichord,counterpoint;basso_continuo;steady_pulse,composer
+6,Ария (Сюита № 3),И. С. Бах,1730,baroque,60,major,330,0.15,0.99,strings,counterpoint;basso_continuo,composer
+7,"Маленькая ночная серенада, ч. 1",В. А. Моцарт,1787,classicism,140,major,360,0.5,0.98,strings,sonata_form;homophony,composer
+8,"Симфония № 40, ч. 1",В. А. Моцарт,1788,classicism,112,minor,480,0.55,0.98,orchestra;strings,sonata_form;homophony,composer
+9,"Симфония № 94 «Сюрприз», ч. 2",Й. Гайдн,1791,classicism,105,major,480,0.4,0.98,orchestra;strings,homophony;wide_dynamics,composer
+10,Турецкий марш (Соната № 11),В. А. Моцарт,1783,classicism,132,minor,210,0.5,0.99,piano,homophony,composer
+11,К Элизе,Л. ван Бетховен,1810,classicism,75,minor,180,0.2,0.99,piano,homophony;rubato,composer
+12,"Ноктюрн ми-бемоль мажор, op. 9 № 2",Ф. Шопен,1832,romanticism,60,major,270,0.15,0.99,piano,rubato;homophony;chromatic_harmony,composer
+13,Вальс цветов (балет «Щелкунчик»),П. И. Чайковский,1892,romanticism,140,major,420,0.5,0.98,orchestra;strings;flute,wide_dynamics;chromatic_harmony;triple_meter,composer
+14,В пещере горного короля,Э. Григ,1876,romanticism,140,minor,150,0.7,0.98,orchestra;strings,wide_dynamics;rubato,composer
+15,"Концерт для фортепиано № 2, ч. 1",С. В. Рахманинов,1901,romanticism,80,minor,660,0.55,0.98,piano;orchestra,rubato;wide_dynamics;chromatic_harmony,composer
+16,Полёт валькирий,Р. Вагнер,1856,romanticism,100,minor,330,0.8,0.97,orchestra;brass_section,wide_dynamics;chromatic_harmony,composer
+17,Аве Мария,Ф. Шуберт,1825,romanticism,55,major,330,0.1,0.99,piano;vocals,homophony;rubato,composer
+18,"Симфония № 9 «Из Нового света», финал",А. Дворжак,1893,romanticism,125,minor,660,0.75,0.97,orchestra;brass_section,wide_dynamics;chromatic_harmony,composer
+19,In the Mood,Гленн Миллер,1939,swing,172,major,210,0.7,0.9,brass_section;saxophone;drum_kit;double_bass;piano,swing_feel;walking_bass;call_and_response,orchestra
+20,"Sing, Sing, Sing",Бенни Гудмен,1937,swing,215,minor,520,0.85,0.88,clarinet;brass_section;saxophone;drum_kit,swing_feel;improvisation;call_and_response,orchestra
+21,Take the A Train,Дюк Эллингтон,1941,swing,165,major,175,0.6,0.9,brass_section;saxophone;piano;double_bass;drum_kit,swing_feel;walking_bass;improvisation,orchestra
+22,One O'Clock Jump,Каунт Бейси,1937,swing,180,major,190,0.65,0.9,piano;brass_section;saxophone;double_bass;drum_kit,swing_feel;walking_bass;twelve_bar;improvisation;call_and_response,orchestra
+23,Ko-Ko,Чарли Паркер,1945,bebop,300,major,170,0.8,0.9,saxophone;trumpet;piano;double_bass;drum_kit,swing_feel;improvisation;extended_harmony;walking_bass,soloist
+24,Salt Peanuts,Диззи Гиллеспи,1945,bebop,280,major,190,0.8,0.9,trumpet;saxophone;piano;double_bass;drum_kit,swing_feel;improvisation;extended_harmony;walking_bass,soloist
+25,Straight No Chaser,Телониус Монк,1951,bebop,180,major,250,0.6,0.9,piano;saxophone;double_bass;drum_kit,swing_feel;improvisation;extended_harmony;walking_bass;twelve_bar,soloist
+26,Un Poco Loco,Бад Пауэлл,1951,bebop,280,minor,280,0.75,0.9,piano;double_bass;drum_kit,improvisation;extended_harmony;latin_rhythm,soloist
+27,So What,Майлз Дэвис,1959,cool_jazz,136,minor,560,0.4,0.9,trumpet;saxophone;piano;double_bass;drum_kit,swing_feel;improvisation;modal_harmony;walking_bass,soloist
+28,Take Five,Дейв Брубек,1959,cool_jazz,172,minor,325,0.45,0.9,saxophone;piano;double_bass;drum_kit,swing_feel;improvisation;odd_meter;extended_harmony,soloist
+29,My Funny Valentine,Чет Бейкер,1954,cool_jazz,65,minor,140,0.15,0.9,trumpet;vocals;piano;double_bass,improvisation;extended_harmony,soloist
+30,Blue in Green,Майлз Дэвис,1959,cool_jazz,60,minor,330,0.1,0.95,piano;trumpet;double_bass;drum_kit,improvisation;modal_harmony;extended_harmony,soloist
+31,The Thrill Is Gone,Би Би Кинг,1969,blues,92,minor,330,0.45,0.5,electric_guitar;vocals;bass_guitar;drum_kit;strings,blue_notes;backbeat;guitar_solo,soloist
+32,Cross Road Blues,Роберт Джонсон,1936,blues,100,major,150,0.35,0.99,acoustic_guitar;vocals,twelve_bar;blue_notes;shuffle,soloist
+33,Hoochie Coochie Man,Мадди Уотерс,1954,blues,80,major,170,0.5,0.6,electric_guitar;harmonica;vocals;piano;double_bass;drum_kit,twelve_bar;blue_notes;shuffle;call_and_response,soloist
+34,Boom Boom,Джон Ли Хукер,1962,blues,168,major,150,0.6,0.5,electric_guitar;vocals;bass_guitar;drum_kit;saxophone,blue_notes;shuffle;call_and_response,soloist
+35,Hey Jude,The Beatles,1968,classic_rock,74,major,430,0.5,0.4,piano;vocals;bass_guitar;drum_kit;electric_guitar;orchestra,verse_chorus;backbeat,band
+36,Hotel California,Eagles,1976,classic_rock,75,minor,390,0.5,0.3,electric_guitar;acoustic_guitar;bass_guitar;drum_kit;vocals,verse_chorus;backbeat;guitar_solo,band
+37,Bohemian Rhapsody,Queen,1975,classic_rock,72,major,355,0.6,0.3,piano;vocals;electric_guitar;bass_guitar;drum_kit,wide_dynamics;guitar_solo;backbeat,band
+38,(I Can't Get No) Satisfaction,The Rolling Stones,1965,classic_rock,136,major,225,0.8,0.2,electric_guitar;distorted_guitar;bass_guitar;drum_kit;vocals,backbeat;verse_chorus;riff_based,band
+39,Back in Black,AC/DC,1980,hard_rock,94,major,255,0.9,0.02,distorted_guitar;bass_guitar;drum_kit;vocals,backbeat;riff_based;power_chords;guitar_solo;verse_chorus,band
+40,Smoke on the Water,Deep Purple,1972,hard_rock,114,minor,340,0.8,0.05,distorted_guitar;organ;bass_guitar;drum_kit;vocals,riff_based;power_chords;backbeat;guitar_solo;verse_chorus,band
+41,Whole Lotta Love,Led Zeppelin,1969,hard_rock,90,major,334,0.85,0.05,distorted_guitar;bass_guitar;drum_kit;vocals,riff_based;power_chords;backbeat;blue_notes,band
+42,Sweet Child o' Mine,Guns N' Roses,1987,hard_rock,125,major,356,0.85,0.05,distorted_guitar;electric_guitar;bass_guitar;drum_kit;vocals,riff_based;guitar_solo;backbeat;verse_chorus,band
+43,Master of Puppets,Metallica,1986,heavy_metal,212,minor,515,0.97,0.01,distorted_guitar;bass_guitar;drum_kit;vocals,riff_based;power_chords;palm_muting;double_bass_drum;guitar_solo,band
+44,The Trooper,Iron Maiden,1983,heavy_metal,160,minor,250,0.95,0.01,distorted_guitar;bass_guitar;drum_kit;vocals,riff_based;power_chords;gallop_rhythm;guitar_solo,band
+45,Paranoid,Black Sabbath,1970,heavy_metal,163,minor,170,0.9,0.02,distorted_guitar;bass_guitar;drum_kit;vocals,riff_based;power_chords;guitar_solo,band
+46,Raining Blood,Slayer,1986,heavy_metal,240,minor,255,0.99,0.01,distorted_guitar;bass_guitar;drum_kit;vocals,riff_based;power_chords;palm_muting;double_bass_drum,band
+47,Billie Jean,Майкл Джексон,1982,pop,117,minor,294,0.7,0.02,synthesizer;bass_guitar;drum_machine;vocals;strings,backbeat;verse_chorus;hook,soloist
+48,Like a Prayer,Мадонна,1989,pop,111,major,340,0.75,0.1,synthesizer;vocals;choir;drum_kit;bass_guitar,verse_chorus;backbeat;hook,soloist
+49,Dancing Queen,ABBA,1976,pop,101,major,230,0.65,0.3,piano;vocals;strings;bass_guitar;drum_kit,verse_chorus;backbeat;hook,band
+50,Rolling in the Deep,Адель,2010,pop,105,minor,228,0.75,0.13,piano;vocals;drum_kit;bass_guitar;acoustic_guitar,verse_chorus;backbeat;hook,soloist
+51,Shake It Off,Тейлор Свифт,2014,pop,160,major,219,0.8,0.06,drum_machine;brass_section;vocals;synthesizer,verse_chorus;backbeat;hook,soloist
+52,Shape of You,Эд Ширан,2017,pop,96,minor,233,0.65,0.58,synthesizer;drum_machine;vocals;acoustic_guitar,verse_chorus;hook;syncopation,soloist
+53,Around the World,Daft Punk,1997,house,121,minor,429,0.8,0.01,synthesizer;drum_machine;vocals,four_on_floor;repetition;sampling,band
+54,Your Love,Frankie Knuckles,1987,house,120,minor,450,0.6,0.02,synthesizer;drum_machine;vocals,four_on_floor;repetition,soloist
+55,Music Sounds Better with You,Stardust,1998,house,124,major,407,0.8,0.02,synthesizer;drum_machine;vocals;sampler,four_on_floor;sampling;repetition,band
+56,The Bells,Jeff Mills,1996,techno,140,minor,300,0.9,0.0,drum_machine;synthesizer,four_on_floor;repetition,soloist
+57,Born Slippy .NUXX,Underworld,1995,techno,136,minor,580,0.9,0.02,synthesizer;drum_machine;vocals,four_on_floor;repetition;long_build,band
+58,Strings of Life,Derrick May,1987,techno,125,minor,435,0.75,0.05,synthesizer;drum_machine;piano,four_on_floor;repetition;syncopation,soloist
+59,An Ending (Ascent),Брайан Ино,1983,ambient,60,major,260,0.05,0.3,synthesizer,no_pulse;sustained_pads;drone,soloist
+60,1/1 (Music for Airports),Брайан Ино,1978,ambient,60,major,1020,0.05,0.6,piano;synthesizer,no_pulse;repetition;sustained_pads,soloist
+61,#3 (Rhubarb),Aphex Twin,1994,ambient,60,major,470,0.05,0.1,synthesizer,no_pulse;sustained_pads;drone,soloist
+62,Inner City Life,Goldie,1994,drum_and_bass,164,minor,380,0.7,0.05,drum_machine;sampler;synthesizer;vocals,breakbeat;sampling;sub_bass,soloist
+63,Tarantula,Pendulum,2006,drum_and_bass,174,minor,330,0.95,0.01,synthesizer;sampler;drum_machine;vocals,breakbeat;sub_bass,band
+64,Brown Paper Bag,Roni Size,1997,drum_and_bass,172,minor,400,0.8,0.2,double_bass;sampler;drum_machine;synthesizer,breakbeat;sampling;sub_bass,soloist
+65,Still D.R.E.,Dr. Dre feat. Snoop Dogg,1999,hip_hop,93,minor,270,0.7,0.2,piano;drum_machine;rap_vocals;synthesizer,rap_flow;backbeat;repetition,soloist
+66,Lose Yourself,Eminem,2002,hip_hop,86,minor,326,0.75,0.01,piano;distorted_guitar;drum_machine;rap_vocals;bass_guitar,rap_flow;backbeat;hook,soloist
+67,California Love,2Pac feat. Dr. Dre,1995,hip_hop,92,major,285,0.8,0.1,drum_machine;synthesizer;rap_vocals;piano;sampler,rap_flow;sampling;backbeat,soloist
+68,N.Y. State of Mind,Nas,1994,hip_hop,84,minor,294,0.65,0.2,sampler;drum_machine;piano;rap_vocals;double_bass,rap_flow;sampling;boom_bap,soloist
+69,HUMBLE.,Kendrick Lamar,2017,hip_hop,75,minor,177,0.6,0.0,piano;drum_machine;rap_vocals;synthesizer,rap_flow;repetition,soloist

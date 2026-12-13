@@ -1,0 +1,48 @@
+{
+  "techno_132_minor.wav": {
+    "bpm": 132,
+    "mode": "minor",
+    "key": "ля минор",
+    "traits": [
+      "four_on_floor"
+    ]
+  },
+  "house_124_major.wav": {
+    "bpm": 124,
+    "mode": "major",
+    "key": "до мажор",
+    "traits": [
+      "four_on_floor"
+    ]
+  },
+  "ambient_pads.wav": {
+    "bpm": null,
+    "mode": "major",
+    "key": "до мажор",
+    "traits": [
+      "no_pulse",
+      "sustained_pads",
+      "drone"
+    ]
+  },
+  "dnb_174_breakbeat.wav": {
+    "bpm": 174,
+    "mode": null,
+    "key": null,
+    "traits": [
+      "sub_bass"
+    ]
+  },
+  "piano_100_dmajor.wav": {
+    "bpm": 100,
+    "mode": "major",
+    "key": "ре мажор",
+    "traits": []
+  },
+  "piano_80_aminor.wav": {
+    "bpm": 80,
+    "mode": "minor",
+    "key": "ля минор",
+    "traits": []
+  }
+}

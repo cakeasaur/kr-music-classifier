@@ -1,0 +1,34 @@
+id,title,artist,year,genre,bpm,mode,duration_s,energy,acousticness,instruments,traits,performer
+101,"Концерт для двух скрипок ре минор, ч. 1",И. С. Бах,1730,baroque,100,minor,230,0.5,0.98,strings;harpsichord,counterpoint;basso_continuo;steady_pulse,composer
+102,"Времена года. Зима, ч. 1",А. Вивальди,1725,baroque,110,minor,210,0.6,0.98,strings;harpsichord,basso_continuo;terraced_dynamics;steady_pulse,composer
+103,"Симфония № 41 «Юпитер», ч. 1",В. А. Моцарт,1788,classicism,135,major,690,0.6,0.98,orchestra;strings,sonata_form;homophony,composer
+104,"Концерт для трубы с оркестром, ч. 3",Й. Гайдн,1796,classicism,140,major,280,0.55,0.98,trumpet;orchestra;strings,homophony,composer
+105,"Концерт для фортепиано № 1, ч. 1",П. И. Чайковский,1875,romanticism,110,minor,1200,0.7,0.97,piano;orchestra,wide_dynamics;chromatic_harmony;rubato,composer
+106,Грёзы любви № 3,Ф. Лист,1850,romanticism,60,major,280,0.2,0.99,piano,rubato;chromatic_harmony,composer
+107,Chattanooga Choo Choo,Гленн Миллер,1941,swing,120,major,210,0.6,0.9,brass_section;saxophone;vocals;drum_kit;double_bass;piano,swing_feel;call_and_response;walking_bass,orchestra
+108,Begin the Beguine,Арти Шоу,1938,swing,140,major,190,0.5,0.9,clarinet;brass_section;saxophone;drum_kit;strings,swing_feel;call_and_response,orchestra
+109,Donna Lee,Чарли Паркер,1947,bebop,300,major,160,0.8,0.9,saxophone;trumpet;piano;double_bass;drum_kit,swing_feel;improvisation;extended_harmony;walking_bass,soloist
+110,A Night in Tunisia,Диззи Гиллеспи,1946,bebop,200,minor,190,0.7,0.9,trumpet;saxophone;piano;double_bass;drum_kit,improvisation;extended_harmony;latin_rhythm;swing_feel,soloist
+111,Blue Rondo à la Turk,Дейв Брубек,1959,cool_jazz,140,minor,404,0.5,0.9,saxophone;piano;double_bass;drum_kit,improvisation;odd_meter;swing_feel,soloist
+112,Bernie's Tune,Джерри Маллиган,1952,cool_jazz,170,major,180,0.45,0.9,saxophone;trumpet;double_bass;drum_kit,swing_feel;improvisation;walking_bass,soloist
+113,Mannish Boy,Мадди Уотерс,1955,blues,100,major,330,0.55,0.6,electric_guitar;harmonica;vocals;drum_kit;double_bass;piano,blue_notes;call_and_response;riff_based,soloist
+114,Dust My Broom,Элмор Джеймс,1951,blues,140,major,170,0.6,0.6,electric_guitar;vocals;drum_kit;double_bass,twelve_bar;blue_notes;shuffle,soloist
+115,Light My Fire,The Doors,1967,classic_rock,125,minor,430,0.6,0.3,organ;electric_guitar;drum_kit;vocals,verse_chorus;backbeat;improvisation;guitar_solo,band
+116,Proud Mary,Creedence Clearwater Revival,1969,classic_rock,120,major,190,0.65,0.3,electric_guitar;bass_guitar;drum_kit;vocals,verse_chorus;backbeat,band
+117,Walk This Way,Aerosmith,1975,hard_rock,109,major,220,0.85,0.05,distorted_guitar;bass_guitar;drum_kit;vocals,riff_based;power_chords;backbeat;guitar_solo,band
+118,Rock and Roll All Nite,Kiss,1975,hard_rock,145,major,170,0.85,0.05,distorted_guitar;bass_guitar;drum_kit;vocals,riff_based;power_chords;backbeat;verse_chorus;hook,band
+119,Painkiller,Judas Priest,1990,heavy_metal,206,minor,365,0.99,0.01,distorted_guitar;bass_guitar;drum_kit;vocals,riff_based;power_chords;palm_muting;double_bass_drum;guitar_solo,band
+120,Symphony of Destruction,Megadeth,1992,heavy_metal,140,minor,250,0.9,0.01,distorted_guitar;bass_guitar;drum_kit;vocals,riff_based;power_chords;palm_muting;backbeat,band
+121,I Wanna Dance with Somebody,Уитни Хьюстон,1987,pop,119,major,290,0.85,0.05,synthesizer;drum_machine;vocals;bass_guitar;saxophone,verse_chorus;hook;backbeat,soloist
+122,...Baby One More Time,Бритни Спирс,1998,pop,93,minor,210,0.7,0.2,piano;synthesizer;drum_machine;vocals;electric_guitar,verse_chorus;hook;backbeat,soloist
+123,Levitating,Дуа Липа,2020,pop,103,minor,203,0.8,0.02,synthesizer;drum_machine;vocals;bass_guitar,verse_chorus;hook;four_on_floor;syncopation,soloist
+124,One More Time,Daft Punk,2000,house,123,major,320,0.7,0.02,synthesizer;drum_machine;vocals;sampler,four_on_floor;sampling;repetition;long_build,band
+125,Show Me Love,Робин С,1993,house,120,minor,250,0.75,0.02,synthesizer;drum_machine;vocals,four_on_floor;repetition,soloist
+126,Spastik,Plastikman,1993,techno,132,minor,600,0.85,0.0,drum_machine,four_on_floor;repetition,soloist
+127,The Man with the Red Face,Laurent Garnier,2000,techno,129,minor,600,0.75,0.05,synthesizer;drum_machine;saxophone,four_on_floor;repetition;long_build;improvisation,soloist
+128,2/1 (Music for Airports),Брайан Ино,1978,ambient,60,major,540,0.05,0.5,choir;synthesizer,no_pulse;sustained_pads;repetition,soloist
+129,14:31,Global Communication,1994,ambient,60,minor,870,0.1,0.1,synthesizer,no_pulse;sustained_pads;drone,band
+130,Horizons,LTJ Bukem,1995,drum_and_bass,166,minor,470,0.55,0.1,drum_machine;synthesizer;sampler,breakbeat;sustained_pads;sub_bass,soloist
+131,Come Alive,Netsky,2010,drum_and_bass,174,major,230,0.85,0.03,synthesizer;drum_machine;vocals;piano,breakbeat;sub_bass,soloist
+132,C.R.E.A.M.,Wu-Tang Clan,1993,hip_hop,90,minor,252,0.6,0.2,sampler;drum_machine;piano;rap_vocals,rap_flow;sampling;boom_bap,band
+133,Ms. Jackson,Outkast,2000,hip_hop,95,minor,270,0.7,0.1,drum_machine;synthesizer;rap_vocals;vocals;piano,rap_flow;hook;backbeat,band
